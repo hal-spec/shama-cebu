@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-PH" data-motion="on" data-journey="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!--app-head-->
+    <meta name="theme-color" content="#111111" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!--
+      Runs before first paint:
+      - html.js: JavaScript is on (the phone menu starts folded).
+      - html.motion-ready: motion is allowed, so entrance animations may hide content until it
+        animates in. Set data-motion="off" above to turn every animation off. If the app never
+        starts, motion-ready is removed again so nothing stays hidden.
+    -->
+    <script>
+      (function (d) {
+        try {
+          d.classList.add('js');
+          if ('scrollRestoration' in history && !location.hash) history.scrollRestoration = 'manual';
+          if (d.dataset.motion === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          d.classList.add('motion-ready');
+          var f = function () { if (!window.__shamaMotion) d.classList.remove('motion-ready'); };
+          addEventListener('load', f);
+          setTimeout(f, 15000);
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

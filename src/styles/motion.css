@@ -1,0 +1,112 @@
+/* ==========================================================================
+   SHAMA motion. Content is visible by default: the inline script in index.html
+   adds .motion-ready to <html> only when motion is allowed (data-motion is not
+   "off" and the visitor has not asked for reduced motion). Without it nothing
+   is hidden. Only transform, opacity and SVG stroke offsets animate.
+   ========================================================================== */
+@layer components {
+  @keyframes scene-in { from { opacity: 0; scale: 1.06; } }
+  @keyframes line-up { from { transform: translateY(108%); } }
+  @keyframes fade-up { from { opacity: 0; translate: 0 16px; } }
+  @keyframes shine-sweep { from { background-position: 0% 50%; } }
+  @keyframes soft-in { from { opacity: .3; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* Hero: photo settles in, headline rises line by line from behind a mask */
+  .motion-ready .hero-scene { animation: scene-in 1600ms var(--ease) backwards; }
+  .motion-ready .hero-line { overflow: hidden; padding-block: .04em .14em; margin-block: -.04em -.14em; }
+  .motion-ready .hero-line > span { display: block; animation: line-up 1000ms var(--ease) backwards; }
+  .motion-ready .hero-line:nth-child(2) > span { animation-delay: 150ms; }
+  .motion-ready .hero-line:nth-child(3) > span { animation-delay: 270ms; }
+  .motion-ready .hero-line:nth-child(4) > span { animation-delay: 390ms; }
+  .motion-ready .hero-kicker { animation: fade-up 800ms var(--ease) 60ms backwards; }
+  .motion-ready .hero-copy { animation: fade-up 800ms var(--ease) 680ms backwards; }
+  .motion-ready .hero-actions > * { animation: fade-up 800ms var(--ease) 800ms backwards; }
+  .motion-ready .hero-actions > * + * { animation-delay: 880ms; }
+
+  /* The silver SHAMA shine: one sweep, then it rests */
+  .hero-shine { color: #c4c4c6; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (background-clip: text) {
+      .hero-shine { background: #cacacc url(/silver-shine.webp) 100% 50% / 300% 100% no-repeat; background-clip: text; color: transparent; }
+    }
+  }
+  .motion-ready .hero-shine { animation: shine-sweep 1800ms var(--ease) 1000ms backwards; }
+
+  /* Cinematic hero: a veil deepens as the hero scrolls away (value set by Hero.tsx) */
+  .hero.is-cinematic .hero-scene, .hero.is-cinematic .hero-intro { will-change: transform; }
+  .hero.is-cinematic::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #101012; opacity: var(--hero-veil, 0); }
+
+  /* Scroll reveals: groups fade up once, children staggered (useReveal sets data-reveal and --i) */
+  .motion-ready [data-reveal]:not(.is-in) { opacity: 0; }
+  .motion-ready [data-reveal].is-in { animation: fade-up var(--reveal-time) var(--ease) backwards; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+
+  /* Header: a soft shadow once the page scrolls */
+  .site-header::after {
+    content: ""; position: absolute; inset: 100% 0 auto; height: 5px; pointer-events: none;
+    background: linear-gradient(#0002, transparent); opacity: 0; transition: opacity var(--nav-time) var(--ease);
+  }
+  .site-header.is-scrolled::after { opacity: 1; }
+
+  /* Links that underline from the left on hover (header nav, footer nav) */
+  .grow-underline { background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; }
+  @media (prefers-reduced-motion: no-preference) {
+    .grow-underline { transition: color var(--hover-time) var(--ease), background-size var(--hover-time) var(--ease), transform var(--hover-time) var(--ease); }
+    @media (hover: hover) { .grow-underline:hover { background-size: 100% 1px; } }
+    .grow-underline.is-active { background-size: 100% 1px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .grow-underline.is-active { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  }
+
+  /* Calls to action: soft glow, arrows that nudge, press feedback */
+  .btn-glow::before, .btn-dark::before {
+    content: ""; position: absolute; inset: -12px; z-index: -1; border-radius: 999px; pointer-events: none;
+    background: radial-gradient(closest-side, #ffffff6b, #ffffff00); opacity: .4;
+  }
+  .btn-dark::before { background: radial-gradient(closest-side, #00000036, #00000000); opacity: .5; }
+  .arrow-right::after { content: "\2192" / ""; display: inline-block; margin-left: 8px; }
+  .arrow-down::after { content: "\2193" / ""; display: inline-block; margin-left: 8px; }
+  @media (max-width: 430px) { .hero-actions .arrow-right::after, .hero-actions .arrow-down::after { content: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn, .btn-outline, .btn-dark { transition: transform var(--hover-time) var(--ease), translate var(--hover-time) var(--ease), scale var(--hover-time) var(--ease), opacity var(--hover-time) var(--ease), background-color var(--hover-time) var(--ease); }
+    .btn-glow::before, .btn-dark::before { transition: opacity var(--hover-time) var(--ease), scale var(--hover-time) var(--ease); }
+    .arrow-right::after, .arrow-down::after { transition: translate var(--hover-time) var(--ease); }
+    @media (hover: hover) {
+      .btn:hover { transform: translateY(-2px); }
+      .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 5px 12px #0002; }
+      .btn-glow:hover::before, .btn-dark:hover::before { opacity: 1; scale: 1.06; }
+      .arrow-right:hover::after { translate: 4px 0; }
+      .arrow-down:hover::after { translate: 0 3px; }
+    }
+    .btn:active, .btn-outline:active { transform: scale(.97); }
+    .btn-dark:active { transform: translateY(1px) scale(.97); box-shadow: none; }
+  }
+
+  /* "Get my trip quote": one soft cue once the booking steps have landed */
+  @keyframes cta-cue { 35% { translate: 0 -3px; } }
+  @keyframes cta-glow { 35% { opacity: 1; scale: 1.18; } }
+  .btn-dark.is-cued { animation: cta-cue 1400ms var(--ease); }
+  .btn-dark.is-cued::before { animation: cta-glow 1400ms var(--ease); }
+
+  /* Dialogs open and close with a short rise and fade (where the browser supports it) */
+  dialog::backdrop { background: #0009; backdrop-filter: blur(5px); }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.panel {
+      opacity: 0; translate: 0 14px; scale: .98;
+      transition: opacity var(--panel-time) var(--ease), translate var(--panel-time) var(--ease), scale var(--panel-time) var(--ease), overlay var(--panel-time) allow-discrete, display var(--panel-time) allow-discrete;
+    }
+    dialog.panel[open] { opacity: 1; translate: 0 0; scale: 1; }
+    dialog.panel::backdrop { opacity: 0; transition: opacity var(--panel-time) var(--ease), overlay var(--panel-time) allow-discrete, display var(--panel-time) allow-discrete; }
+    dialog.panel[open]::backdrop { opacity: 1; }
+    @starting-style { dialog.panel[open] { opacity: 0; translate: 0 14px; scale: .98; } dialog.panel[open]::backdrop { opacity: 0; } }
+  }
+}
+
+/* Honor system preferences and the optional site-wide switch on <html data-motion="off">.
+   Unlayered on purpose so it beats every animation above. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+html[data-motion="off"] { scroll-behavior: auto; }
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; }

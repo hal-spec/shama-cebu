@@ -1,0 +1,28 @@
+# SHAMA Travel and Tours: crawler rules
+# Domain-dependent lines are kept in sync by tools/apply-config.mjs
+
+# Search engines (Google, Bing and others)
+User-agent: *
+Allow: /
+
+# AI search and answer engines: allowed, so SHAMA can appear and be cited in AI answers
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# AI model training: a separate choice, currently allowed.
+# To opt out of training, change "Allow: /" below to "Disallow: /".
+# Note: Google-Extended also covers Gemini; blocking it does not affect Google Search.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+Allow: /
+
+Sitemap: https://shama-cebu.netlify.app/sitemap.xml

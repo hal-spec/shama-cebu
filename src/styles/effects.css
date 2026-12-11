@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Bespoke component effects that need keyframes, pseudo-elements or
+   calc()-heavy geometry. Layout and typography live in the components
+   as Tailwind utilities; this file only holds what utilities can't say well.
+   ========================================================================== */
+@layer components {
+
+  /* ---------- Service strip: icon lines trace themselves as the strip appears ---------- */
+  .motion-ready .service-link[data-reveal] .service-icon :is(path, circle) {
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1100ms var(--ease) calc(var(--i, 0) * 110ms + 150ms);
+  }
+  .motion-ready .service-link.is-in .service-icon :is(path, circle) { stroke-dashoffset: 0; }
+
+  /* ---------- Cebu destination gallery ---------- */
+  .dest-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  .dest { position: relative; margin: 0; aspect-ratio: 3/4; overflow: hidden; background: #1a1a1a; outline: none; }
+  .dest-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--ease); }
+  .dest::after {
+    content: ""; position: absolute; inset: auto 0 0; height: 45%; pointer-events: none;
+    background: linear-gradient(to top, rgba(0,0,0,.5), rgba(0,0,0,.18) 50%, transparent);
+    transition: height 450ms ease, background-color 450ms ease;
+  }
+  .dest:hover::after, .dest:focus-visible::after, .dest.is-open::after { height: 58%; background: linear-gradient(to top, rgba(0,0,0,.66), rgba(0,0,0,.3) 50%, transparent); }
+  .dest figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; padding: clamp(18px, 2vw, 28px); color: #fff; }
+  .dest-cat { font-size: clamp(1.125rem, 1.5vw, 1.375rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; text-shadow: 0 1px 10px rgba(0,0,0,.35); }
+  .dest-text {
+    display: block; max-width: 32ch; max-height: 0; overflow: hidden; opacity: 0; transform: translateY(8px);
+    font-size: .9375rem; line-height: 1.45; color: rgba(255,255,255,.88);
+    transition: max-height 450ms cubic-bezier(.2,.7,.2,1), opacity 400ms ease, transform 450ms cubic-bezier(.2,.7,.2,1), margin-top 450ms ease;
+  }
+  .dest:hover .dest-text, .dest:focus-visible .dest-text, .dest.is-open .dest-text { max-height: 8em; margin-top: 6px; opacity: 1; transform: none; }
+  @media (hover: hover) { .dest:hover .dest-photo { scale: 1.035; } }
+  .dest:focus-visible { box-shadow: inset 0 0 0 3px #fff; }
+  @media (max-width: 1024px) and (min-width: 741px) { .dest-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dest { aspect-ratio: 4/3; } }
+  @media (max-width: 740px) {
+    .dest-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .dest-gallery::-webkit-scrollbar { display: none; }
+    .dest { flex: 0 0 82vw; scroll-snap-align: start; }
+    .dest-text { font-size: 1rem; }
+  }
+
+  /* ---------- Fleet: the whole item is the button (overlay), photo carousel crossfade ---------- */
+  .vehicle-opener::after { content: ""; position: absolute; inset: 0; }
+  @keyframes ghost-out { to { opacity: 0; } }
+  @keyframes photo-in { from { translate: calc(var(--dir, 1) * 3%) 0; scale: 1.02; } }
+  .fleet-ghost { position: absolute; inset: 0; z-index: 1; pointer-events: none; animation: ghost-out 460ms var(--ease) forwards; }
+  .photo-in { animation: photo-in 560ms var(--ease) backwards; }
+
+  /* Folding chevron for <details> summaries (vehicle details, FAQ categories) */
+  .chevron::after {
+    content: ""; width: 8px; height: 8px; margin-right: 4px;
+    border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+    transform: translateY(-2px) rotate(45deg); transition: transform 200ms ease;
+  }
+  details[open] > .chevron::after { transform: translateY(2px) rotate(-135deg); }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+
+  /* ---------- Dark sections: cinematic gradient + road lines that draw once ---------- */
+  .road-panel { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: linear-gradient(160deg, #050505 0%, #0f0f11 48%, #1c1c1f 100%); }
+  .road-panel > .wrap { position: relative; z-index: 1; }
+  .road-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .road-bg::before { content: ""; position: absolute; inset: -20%; background: radial-gradient(40% 45% at var(--glow-x, 70%) 30%, rgba(255,255,255,.07), transparent 70%); transition: opacity 1.8s var(--ease); }
+  .road-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 120%, rgba(0,0,0,.55), transparent 60%); }
+  .road-bg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .road-line { fill: none; stroke: rgba(255,255,255,.085); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .road-mask { stroke: #fff; }
+  .road-dash { fill: none; stroke: rgba(255,255,255,.11); stroke-width: 2; stroke-dasharray: 14 16; stroke-linecap: round; }
+  .motion-ready .road-panel:not(.is-drawn) .road-line { stroke-dashoffset: 1; }
+  .motion-ready .road-panel:not(.is-drawn) .road-bg::before { opacity: 0; }
+  .motion-ready .road-panel.is-drawn .road-line { transition: stroke-dashoffset 2.6s cubic-bezier(.45,.05,.2,1) var(--d, 0s); }
+  @media (max-width: 700px) {
+    .road-line { stroke-width: 2; }
+    .road-bg::before { background: radial-gradient(70% 35% at var(--glow-x, 70%) 18%, rgba(255,255,255,.07), transparent 70%); }
+  }
+
+  /* ---------- Booking steps: three stacked, slightly turned cards joined by brush arrows ---------- */
+  .steps {
+    --offset: clamp(22px, 3.7vw, 52px);
+    --overlap: clamp(30px, 3.2vw, 46px);
+    --brush: clamp(62px, 6vw, 84px);
+    display: flex; flex-direction: column; align-items: flex-start; isolation: isolate; align-self: start;
+    padding: 10px calc(var(--brush) - 8px) 10px calc(var(--brush) - var(--offset));
+  }
+  .steps article {
+    position: relative; width: calc(100% - 2 * var(--offset));
+    padding: clamp(20px, 2.5vw, 32px); padding-bottom: calc(22px + var(--overlap));
+    background: white; border: 1px solid #dcdcdc; border-radius: 22px; rotate: -1.6deg; box-shadow: 0 9px 22px -13px #0005;
+  }
+  .steps article:nth-of-type(2) { margin-left: var(--offset); margin-top: calc(-1 * var(--overlap)); rotate: 1.2deg; z-index: 1; }
+  .steps article:last-of-type { margin-left: calc(2 * var(--offset)); margin-top: calc(-1 * var(--overlap)); padding-bottom: 26px; rotate: -1deg; z-index: 2; }
+  .step-connector { width: 100%; height: 0; position: relative; z-index: 3; pointer-events: none; }
+  .step-connector svg { display: block; position: absolute; width: var(--brush); height: auto; left: calc(var(--offset) - var(--brush) + 7px); bottom: -28px; }
+  .step-connector.mirrored svg { left: calc(100% - var(--offset) - 6px); width: calc(var(--offset) * 1.77); height: calc(var(--overlap) + 50px); }
+  .brush-guide { fill: none; stroke: #fff; stroke-width: 18; stroke-linecap: butt; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+  .motion-ready .steps-scrub article, .motion-ready .steps-scrub .step-connector svg { opacity: 0; }
+  .motion-ready .steps-scrub article { will-change: opacity, translate; }
+  .motion-ready .steps-scrub article.is-landed, .motion-ready .steps-scrub .step-connector.is-drawn svg { opacity: 1; will-change: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    .steps article { transition: translate var(--hover-time) var(--ease), box-shadow var(--hover-time) var(--ease); }
+    @media (hover: hover) { .steps article.is-landed:hover, .steps:not(.steps-scrub) article:hover { translate: 0 -3px; box-shadow: 0 6px 16px #0001; } }
+  }
+  @media (max-width: 500px) {
+    .steps { --offset: 12px; --overlap: 25px; --brush: 38px; }
+    .steps article { rotate: -1deg; }
+    .steps article:nth-of-type(2) { rotate: .8deg; }
+  }
+
+  /* ---------- FAQ: categories (chevron) holding questions (plus / minus) ---------- */
+  .faq summary { position: relative; cursor: pointer; color: #151515; }
+  .faq details { overflow: hidden; }
+  .faq-cat { border-top: 1px solid #d5d5d5; }
+  .faq-cat:last-of-type { border-bottom: 1px solid #d5d5d5; }
+  .faq-cat > summary { padding: 16px 40px 16px 0; font-weight: 600; }
+  .faq-cat > summary::after {
+    content: ""; position: absolute; right: 12px; top: 50%; width: 8px; height: 8px;
+    border-right: 1.6px solid #555; border-bottom: 1.6px solid #555;
+    transform: translateY(-75%) rotate(45deg); transition: transform 260ms var(--ease);
+  }
+  .faq-cat[open] > summary::after { transform: translateY(-25%) rotate(225deg); }
+  .faq-q > summary { padding: 10px 36px 10px 0; font-weight: 500; color: #252525; }
+  .faq-q > summary::after { content: "+"; position: absolute; right: 8px; top: 8px; font-size: 1.3rem; font-weight: 400; line-height: 1.2; color: #555; }
+  .faq-q[open] > summary::after { content: "\2212"; }
+  .faq summary:focus-visible { outline: 2px solid #151515; outline-offset: 4px; border-radius: 4px; }
+  @media (prefers-reduced-motion: no-preference) { .faq-q[open] p { animation: fade-up 360ms var(--ease); } }
+
+  /* ---------- Guest reviews: postcards ---------- */
+  .postcard-track { display: flex; max-width: 980px; padding: 18px 4px 22px; }
+  .postcard {
+    --paper: #f5f0e6; position: relative; flex: 1 1 0; min-width: 0; margin: 0 0 0 -14px; padding: 18px 18px 14px;
+    display: flex; flex-direction: column; gap: 10px; z-index: 1;
+    background: var(--paper); color: #1b1b1b; border-radius: 4px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 2px 4px rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.42);
+    rotate: var(--rot); translate: 0 var(--lift);
+    transition: rotate 380ms var(--ease), translate 380ms var(--ease), scale 380ms var(--ease), box-shadow 380ms var(--ease);
+  }
+  .postcard:first-child { margin-left: 0; }
+  .postcard:nth-child(2) { z-index: 2; }
+  .postcard::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(120% 80% at 0 0, rgba(255,255,255,.55), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgba(120,98,60,.07), transparent 70%);
+  }
+  .postcard-quote { position: absolute; top: 26px; left: 8px; font: 600 6rem/1 Georgia, "Times New Roman", serif; color: rgba(27,27,27,.1); pointer-events: none; }
+  .postcard-stamp {
+    position: absolute; top: 12px; right: 12px; width: 38px; height: 44px; display: grid; place-items: center; rotate: 3deg;
+    background: #fffdf8; border: 1px dashed #c9bfae; outline: 3px solid #fffdf8; box-shadow: 0 0 0 4px rgba(0,0,0,.04);
+  }
+  .postcard-stamp img { width: 24px; height: 24px; filter: invert(1); mix-blend-mode: multiply; opacity: .85; }
+  .postcard-postmark { position: absolute; top: 42px; right: 24px; width: 48px; height: 22px; fill: none; stroke: #9b927f; stroke-width: 1.3; opacity: .45; pointer-events: none; }
+  .postcard blockquote { position: relative; z-index: 1; margin: 0; flex: 1; padding-right: 48px; }
+  .postcard blockquote p { margin: 0; color: #232323; font-size: .9rem; line-height: 1.55; }
+  .postcard figcaption { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; padding-top: 9px; border-top: 1px dashed #cdbfa8; }
+  @media (hover: hover) {
+    .postcard:hover { rotate: 0deg; translate: 0 -10px; scale: 1.03; z-index: 5; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 4px 8px rgba(0,0,0,.3), 0 28px 60px rgba(0,0,0,.5); }
+  }
+  .postcard:focus-within { rotate: 0deg; z-index: 5; }
+  @keyframes postcard-in {
+    from { opacity: 0; translate: 60px calc(var(--lift) + 40px); rotate: calc(var(--rot) + 9deg); }
+    70% { opacity: 1; rotate: calc(var(--rot) - 1.2deg); }
+    to { opacity: 1; translate: 0 var(--lift); rotate: var(--rot); }
+  }
+  .motion-ready .postcard[data-reveal].is-in { animation: postcard-in 900ms cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i, 0) * 160ms); }
+  @media (max-width: 900px) {
+    .postcard-track { max-width: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 14px; padding: 20px 18px 24px; margin-inline: -18px; scroll-padding-inline: 18px; }
+    .postcard-track::-webkit-scrollbar { display: none; }
+    .postcard { flex: 0 0 min(84%, 420px); margin: 0; scroll-snap-align: center; }
+  }
+  @media (max-width: 740px) { .postcard blockquote p { font-size: 1rem; } }
+  .postcard-dots button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5a5a5e; transition: background 200ms, scale 200ms; }
+  .postcard-dots button[aria-current="true"]::before { background: #f2f2f2; scale: 1.25; }
+
+  /* Review stars: drawn outlines that fill with Google's star gold, once, in view */
+  .star { position: relative; display: block; width: 15px; height: 15px; }
+  .star svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .star-outline { fill: none; stroke: #cfc6b4; stroke-width: 1.3; stroke-linejoin: round; }
+  .star-fill { fill: #fbbc04; stroke: #fbbc04; stroke-width: 1.3; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
+  .star::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, #fbbc0459, #fbbc0400); opacity: 0; }
+  @keyframes star-fill { from { opacity: 0; scale: .35; } }
+  @keyframes star-pop { 45% { scale: 1.16; } }
+  @keyframes star-glow { 35% { opacity: 1; } }
+  .motion-ready .postcard:not(.is-rated) .star-fill { opacity: 0; scale: .35; }
+  .motion-ready .postcard.is-rated .star { animation: star-pop 560ms var(--ease); animation-delay: calc(var(--card-delay, 0ms) + var(--s) * 120ms); }
+  .motion-ready .postcard.is-rated .star-fill { animation: star-fill 560ms var(--ease) backwards; animation-delay: calc(var(--card-delay, 0ms) + var(--s) * 120ms); }
+  .motion-ready .postcard.is-rated .star::before { animation: star-glow 900ms var(--ease); animation-delay: calc(var(--card-delay, 0ms) + var(--s) * 120ms); }
+
+  /* Review links: the secondary link underlines from the left */
+  .link-grow { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px; transition: background-size 260ms var(--ease); }
+  @media (hover: hover) { :hover > .link-grow { background-size: 100% 1px; } }
+  :focus-visible > .link-grow { background-size: 100% 1px; }
+
+  /* Phone menus in the contact icons */
+  @media (prefers-reduced-motion: no-preference) { details[open] > .number-menu { animation: soft-in var(--panel-time) var(--ease); } }
+}

@@ -1,0 +1,110 @@
+@import "tailwindcss";
+/* Bespoke effects (keyframes, pseudo-elements, SVG animation). Each file is in @layer components. */
+@import "./styles/motion.css";
+@import "./styles/effects.css";
+@import "./styles/journey.css";
+@import "./styles/legal.css";
+
+/* ==========================================================================
+   SHAMA design tokens. Breakpoints follow the original site's media queries:
+   sm 501px · md 641px · tab 741px (phone/desktop split) · lg 900px · xl 1025px.
+   Use max-tab: for "phones" (740px and under), tab: for tablets and up.
+   ========================================================================== */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 501px;
+  --breakpoint-md: 641px;
+  --breakpoint-tab: 741px;
+  --breakpoint-lg: 900px;
+  --breakpoint-xl: 1025px;
+
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --color-ink: #151515;
+  --color-night: #101012;
+  --color-header: #050505;
+  --color-pale: #f5f5f5;
+  --color-body: #515151;
+  --color-quiet: #555;
+  --color-line: #d5d5d5;
+  --color-footer: #f3f3f1;
+  --color-gold: #fbbc04;
+
+  --ease-shama: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Motion settings (shared with the effects layer). */
+:root {
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --motion-ease: var(--ease);
+  --hover-time: 240ms;
+  --panel-time: 340ms;
+  --reveal-time: 720ms;
+  --stagger: 80ms;
+  --nav-time: 350ms;
+}
+/* First screen on tablets and up: the hero plus the whole service strip fit the visible height. */
+@media (min-width: 741px) {
+  :root { --strip-pad: clamp(12px, 2.2vh, 26px); --strip-h: calc(var(--strip-pad) * 2 + 106px); }
+}
+
+/* Inter, self-hosted. Latin-ext covers the peso sign. License: /fonts/Inter-OFL.txt */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20B0, U+20B2-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-peso-wght-normal.woff2) format("woff2"); unicode-range: U+20B1; }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h, 5rem) + 16px);
+    overflow-x: clip;
+  }
+  body {
+    font: 1rem/1.6 var(--font-sans);
+    color: var(--color-ink);
+    background: white;
+  }
+  /* Preflight removes link underlines; the original relied on the browser default. */
+  a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+  a, button, select { touch-action: manipulation; }
+  a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px double currentColor; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  h2 { font-size: clamp(2rem, 3.1vw, 3.3rem); letter-spacing: -.052em; line-height: 1.08; font-weight: 600; }
+  h3 { font-size: 1.25rem; line-height: 1.22; letter-spacing: -.01em; font-weight: 600; }
+  html:has(dialog[open]) { overflow: hidden; }
+  @media (max-width: 740px) {
+    body { overflow-wrap: break-word; }
+  }
+}
+
+@layer components {
+  .wrap { width: min(90%, 1220px); margin-inline: auto; }
+  .section { padding-block: clamp(48px, 6vw, 90px); }
+  @media (max-width: 740px) { .section { padding-block: 44px; } }
+
+  /* Eyebrow label above section headings */
+  .label { display: block; margin: 0 0 12px; font-size: .875rem; font-weight: 500; letter-spacing: .01em; color: #555; }
+  .on-dark .label { color: #c6c6c8; }
+
+  /* Buttons */
+  .btn {
+    position: relative; isolation: isolate; display: inline-block; padding: 11px 18px; border-radius: 12px;
+    background: #fafafa; color: #101010; font-weight: 600; font-size: .94rem; text-decoration: none;
+  }
+  .btn:hover { background: #dedede; color: #111; }
+  .btn-outline {
+    display: inline-block; padding: 11px 18px; border-radius: 12px; border: 1px solid #777; color: white;
+    font-weight: 600; font-size: .94rem; text-decoration: none;
+  }
+  .btn-dark {
+    position: relative; isolation: isolate; display: inline-block; min-height: 46px; padding: 11px 22px; border: 0; border-radius: 12px;
+    background: #191919; color: #fff; font-weight: 600; font-size: .94rem; cursor: pointer;
+  }
+  .btn-dark:is(:hover, :focus-visible) { background: #353535; }
+  .btn-dark:focus-visible { outline: 2px solid #191919; outline-offset: 4px; }
+  @media (max-width: 740px) { .btn, .btn-outline, .btn-dark { font-size: 1rem; } }
+
+  /* Visually hidden, still read by screen readers and crawlers */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+

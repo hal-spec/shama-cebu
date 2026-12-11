@@ -1,0 +1,95 @@
+/* ==========================================================================
+   The SHAMA Journey: four illustrated scenes (city, mountains, coastline,
+   fleet) played in a full-screen dialog from the floating "SHAMA Journey" tab.
+   Off switch: <html data-journey="off">. Code: src/components/journey/.
+   ========================================================================== */
+@layer components {
+  /* Floating tab: right edge on desktop, a small pill on phones */
+  .journey-tab {
+    position: fixed; right: 0; top: 50%; z-index: 850; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    padding: 16px 11px 18px 13px; border: 1px solid rgba(255,255,255,.22); border-right: 0; border-radius: 999px 0 0 999px;
+    background: #111; color: #fff; cursor: pointer; translate: 5px -50%;
+    box-shadow: 0 6px 22px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.18);
+    transition: translate 350ms cubic-bezier(.2,.7,.2,1), padding 350ms cubic-bezier(.2,.7,.2,1), background-color 250ms ease;
+  }
+  .journey-tab-label { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 .6875rem/1 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+  @media (hover: hover) { .journey-tab:hover { translate: 0 -50%; padding-left: 17px; background: #000; } }
+  .journey-tab:focus-visible { outline: 2px solid #fff; outline-offset: -5px; translate: 0 -50%; }
+  html.journey-player-open .journey-tab { visibility: hidden; }
+  @media (max-width: 899px) {
+    .journey-tab {
+      top: auto; bottom: max(16px, env(safe-area-inset-bottom)); right: max(14px, env(safe-area-inset-right)); translate: none;
+      flex-direction: row; gap: 8px; min-height: 44px; padding: 0 16px 0 14px; border-radius: 999px; border-right: 1px solid rgba(255,255,255,.22);
+    }
+    .journey-tab-label { writing-mode: horizontal-tb; transform: none; font-size: .75rem; letter-spacing: .12em; }
+    .journey-tab:focus-visible { translate: none; }
+    html:has(.cookie-bar) .journey-tab { visibility: hidden; }
+  }
+
+  /* The player */
+  dialog.journey-player {
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+    background: #0a0a0a; color: #fff; overflow: hidden;
+  }
+  dialog.journey-player::backdrop { background: #0a0a0a; backdrop-filter: none; }
+  @keyframes journey-player-in { from { opacity: 0; } }
+  dialog.journey-player[open] { animation: journey-player-in 400ms ease; }
+  .journey-close {
+    position: absolute; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); z-index: 5;
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(10,10,10,.6); color: #fff;
+    font-size: 1.5rem; line-height: 1; cursor: pointer; transition: background-color 200ms ease, border-color 200ms ease;
+  }
+  .journey-close:hover { background: #222; border-color: rgba(255,255,255,.5); }
+  .journey-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+  /* The scene */
+  .journey { position: relative; height: 100%; background: #0a0a0a; color: #fff; }
+  .journey-stage { position: relative; height: 100%; overflow: hidden; display: flex; flex-direction: column; }
+  .jy-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .journey-copy { position: relative; z-index: 2; max-width: 1200px; padding: clamp(40px, 9vh, 96px) 6vw 0; }
+  .journey-label { margin: 0 0 18px; font: 500 .8125rem/1.3 var(--font-sans); letter-spacing: .02em; color: #9a9a9a; }
+  .journey-lines { margin: 0; padding: 0; list-style: none; font-weight: 600; letter-spacing: -.055em; line-height: .98; font-size: clamp(2.4rem, 5vw, 4.4rem); }
+  .journey-lines li { margin: 0 0 .12em; }
+  .journey-cta { margin-top: 24px; }
+  .journey-cta p { margin: 0 0 16px; max-width: 38ch; color: #bdbdbd; font-size: 1rem; }
+  .journey-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .journey-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 12px; font-weight: 600; font-size: .95rem; text-decoration: none; }
+  .journey-book { background: #fff; color: #111; }
+  .journey-fleet { border: 1px solid #5f5f5f; color: #eee; }
+  .journey-actions a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  @media (hover: hover) { .journey-book:hover { background: #e6e6e6; } .journey-fleet:hover { border-color: #bbb; } }
+  @media (max-width: 740px) { .journey-actions a { font-size: 1rem; } }
+
+  /* Still version (reduced motion): one scene with all four lines */
+  .journey:not(.is-live) { overflow: auto; }
+  .journey:not(.is-live) .journey-stage { height: auto; min-height: 0; }
+  .journey:not(.is-live) .jy-city .jy-drive, .journey:not(.is-live) .jy-seam { display: none; }
+  .journey:not(.is-live) .jy-art { position: relative; inset: auto; order: 2; height: auto; aspect-ratio: 16/7; margin-top: clamp(24px, 5vw, 56px); }
+  .journey:not(.is-live) .journey-copy { order: 1; }
+
+  /* Live: the timeline in Journey.tsx drives everything below */
+  .journey.is-live .journey-lines { display: grid; font-size: clamp(2.8rem, 8.2vw, 7.6rem); line-height: .94; }
+  .journey.is-live .journey-lines li { grid-area: 1/1; margin: 0; max-width: 11ch; opacity: 0; will-change: transform, clip-path; }
+  .journey.is-live .journey-cta { opacity: 0; transform: translateY(16px); }
+  .journey.is-live .journey-cta:focus-within { opacity: 1 !important; transform: none !important; }
+  .journey.is-live .jy-lineup > g { opacity: 0; }
+  .journey-curtain { display: none; }
+  .journey.is-live .journey-curtain { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .journey-curtain::before, .journey-curtain::after { content: ""; position: absolute; left: 0; right: 0; height: 50%; background: #0a0a0a; }
+  .journey-curtain::before { top: 0; transform: translateY(calc(var(--split, 0) * -100%)); }
+  .journey-curtain::after { bottom: 0; transform: translateY(calc(var(--split, 0) * 100%)); }
+  .journey-curtain span { position: absolute; left: 6vw; right: 6vw; top: 50%; z-index: 1; height: 2px; margin-top: -1px; background: #f5f5f5; transform-origin: 0 50%; transform: scaleX(var(--draw, 0)); opacity: var(--line, 1); }
+  @media (max-width: 700px) {
+    .journey.is-live .journey-copy { padding-top: clamp(64px, 12vh, 96px); }
+    .journey.is-live .journey-lines { font-size: clamp(2.6rem, 13vw, 4.2rem); }
+  }
+
+  /* Idle motion while the stage is on screen: lane markings roll, wheels turn, the body sways */
+  @keyframes jy-lane { to { transform: translateX(-160px); } }
+  @keyframes jy-spin { to { transform: rotate(360deg); } }
+  @keyframes jy-sway { 50% { transform: translateY(-1.5px); } }
+  .journey.is-live .jy-dash { animation: jy-lane .9s linear infinite paused; }
+  .journey.is-live .jy-spin { transform-box: fill-box; transform-origin: center; animation: jy-spin .7s linear infinite paused; }
+  .journey.is-live .jy-env .jy-car { animation: jy-sway 1.6s ease-in-out infinite paused; }
+  .journey.is-live.is-onscreen :is(.jy-dash, .jy-env .jy-spin, .jy-env .jy-car) { animation-play-state: running; }
+}

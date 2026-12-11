@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://shama-cebu.netlify.app/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://shama-cebu.netlify.app/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shama-cebu.netlify.app/fleet/gl-tourer-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://shama-cebu.netlify.app/fleet/super-grandia-elite-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://shama-cebu.netlify.app/fleet/vios-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://shama-cebu.netlify.app/fleet/altis-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://shama-cebu.netlify.app/booking-terms/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://shama-cebu.netlify.app/privacy-policy/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://shama-cebu.netlify.app/airport-pier-transfers/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://shama-cebu.netlify.app/van-rental-with-driver/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://shama-cebu.netlify.app/self-drive-car-rental/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://shama-cebu.netlify.app/cebu-tour-transport/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+</urlset>
