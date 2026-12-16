@@ -1,9 +1,26 @@
-// Converted from the original booking-terms/index.html. Content is unchanged.
+// Converted from the original booking-terms/index.html. Content is unchanged; the title, dates and
+// introduction are in the title band, and the "On this page" list is built from TOC.
+import { DocBody, SubHero, type TocItem } from '../../components/SubPage';
+
+const TOC: TocItem[] = [
+  { id: 'every-booking', label: 'For every booking' },
+  { id: 'with-driver', label: 'A. Transportation with driver', sub: [{ id: 'cancellation', label: 'Cancellation and no-shows' }] },
+  { id: 'self-drive', label: 'B. Self-drive rental' },
+  { id: 'gps', label: 'GPS tracking' },
+  { id: 'contact', label: 'Questions and contact' },
+];
 
 export default function BookingTerms() {
   return (
     <>
-<a className="legal-back" href="/">← Back to SHAMA</a><h1>Booking Terms &amp; Conditions</h1><p className="legal-dates">Effective 8 December 2026 · Last updated 8 December 2026</p><p className="legal-lede">These terms explain how booking, payment, cancellation and rentals work with SHAMA Travel and Tours, a car and van rental business in Cebu City. Please read the part that matches your booking before you confirm. If anything is unclear, message us and our administration team will help.</p><nav className="legal-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#every-booking">For every booking</a></li><li><a href="#with-driver">A. Transportation with driver</a></li><li><a href="#self-drive">B. Self-drive rental</a></li><li><a href="#gps">GPS tracking</a></li><li><a href="#contact">Questions and contact</a></li></ol></nav>
+      <SubHero
+        crumb="Booking Terms & Conditions"
+        title={<>Booking terms <span className="hollow">&amp; conditions</span></>}
+        meta="Effective 8 December 2026 · Last updated 8 December 2026"
+        lede="These terms explain how booking, payment, cancellation and rentals work with SHAMA Travel and Tours, a car and van rental business in Cebu City. Please read the part that matches your booking before you confirm. If anything is unclear, message us and our administration team will help."
+      />
+      <DocBody toc={TOC}>
+
 <section id="every-booking"><h2>For every booking</h2><ul>
 <li><strong>Quotation.</strong> Tell us your travel date, pickup point, stops, destination, and the number of passengers and bags. We check availability and send a quotation.</li>
 <li><strong>Reservation fee.</strong> To confirm a booking, pay a reservation fee of <strong>20% of the initial quotation</strong>.</li>
@@ -101,6 +118,7 @@ export default function BookingTerms() {
 <p>We may update these terms when our services or policies change. The date at the top shows the current version, and a confirmed booking follows the terms in effect when it was confirmed.</p>
 </section>
 <p className="legal-other">See also our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+      </DocBody>
     </>
   );
 }

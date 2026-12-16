@@ -13,10 +13,11 @@ const LINKS = [
  * - Transparent over the hero photo; turns solid near-black once the hero has mostly scrolled
  *   away. Publishes its height as --header-h for anchor offsets.
  * - Marks the section on screen.
+ * - On the other pages (home={false}) it is solid from the start and its links lead back to the home sections.
  * - On phones the section links fold behind a menu button (html.js is set by the head script,
  *   so the bar is collapsed from the first paint; without JavaScript the links stay visible).
  */
-export default function Header() {
+export default function Header({ home = true }: { home?: boolean }) {
   const { openBooking } = useBooking();
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -29,15 +30,16 @@ export default function Header() {
     const root = document.documentElement;
     const sync = () => root.style.setProperty('--header-h', (header.current?.offsetHeight ?? 64) + 'px');
     // Solid once the hero is mostly gone (the hero is one screen tall).
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.6);
+    const onScroll = () => setScrolled(!home || window.scrollY > window.innerHeight * 0.6);
     sync(); onScroll();
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', sync);
     return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', sync); };
-  }, []);
+  }, [home]);
 
   // Scroll spy: the link of the section in the middle band of the screen is active.
   useEffect(() => {
+    if (!home) return;
     const sections = LINKS.map(l => document.querySelector(l.href)).filter(Boolean) as Element[];
     if (!sections.length || !('IntersectionObserver' in window)) return;
     const spy = new IntersectionObserver(entries => {
@@ -49,7 +51,7 @@ export default function Header() {
     }, { rootMargin: '-40% 0px -55% 0px' });
     sections.forEach(s => spy.observe(s));
     return () => spy.disconnect();
-  }, []);
+  }, [home]);
 
   // Mobile menu: close on outside click, Esc, focus leaving, or growing past phone width.
   useEffect(() => {
@@ -70,13 +72,13 @@ export default function Header() {
       className={
         'site-header fixed inset-x-0 top-0 z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-[3%] py-2.5 text-white max-sm:px-[5%] max-tab:grid-cols-[auto_1fr] ' +
         'border-b motion-safe:transition-[background-color,border-color,backdrop-filter] motion-safe:duration-(--nav-time) ' +
-        (scrolled || menuOpen ? 'is-scrolled border-white/10 bg-ink/70 backdrop-blur-xl backdrop-saturate-150' : 'border-transparent bg-transparent') // frosted glass once scrolled
+        (scrolled || !home || menuOpen ? `is-scrolled border-white/10 ${home ? 'bg-ink/70' : 'bg-ink/95' /* over white text the glass would turn grey */} backdrop-blur-xl backdrop-saturate-150` : 'border-transparent bg-transparent') // frosted glass once scrolled
       }
       onBlur={e => { if (menuOpen && e.relatedTarget && !header.current?.contains(e.relatedTarget as Node)) setMenuOpen(false); }}
     >
       <a
         className="invisible col-start-2 row-start-1 block rounded-sm opacity-0 motion-safe:transition-[opacity,visibility] motion-safe:duration-(--nav-time) [.is-scrolled_&]:visible [.is-scrolled_&]:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-tab:col-start-1"
-        href="#home"
+        href={home ? '#home' : '/'}
       >
         <img
           className="block h-14 w-auto invert max-tab:h-11" /* hidden over the hero (the giant SHAMA already carries the bird); shown white on the solid dark bar */
@@ -100,7 +102,7 @@ export default function Header() {
           {LINKS.map(({ href, label }) => (
             <a
               key={href}
-              href={href}
+              href={home ? href : '/' + href}
               aria-current={active === href ? 'location' : undefined}
               className={
                 `grow-underline text-[1.0625rem] font-[620] tracking-[-.01em] text-white/90 no-underline [text-shadow:0_1px_10px_rgb(0_0_0/.35)] hover:text-white ${active === href ? 'is-active text-white' : ''} ` +

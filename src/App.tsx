@@ -24,7 +24,7 @@ export default function App({ pathname }: { pathname: string }) {
   return (
     <BookingProvider>
       <ScrollProgress />
-      {info ? <InfoPage className={head.mainClass}><Page /></InfoPage> : <Page />}
+      {info ? <InfoPage><Page /></InfoPage> : <Page />}
       <CookieBar />
     </BookingProvider>
   );

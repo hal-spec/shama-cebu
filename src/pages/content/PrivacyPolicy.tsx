@@ -1,10 +1,35 @@
-// Converted from the original privacy-policy/index.html. Content is unchanged.
+// Converted from the original privacy-policy/index.html. Content is unchanged; the title and introduction are in SubHero.
 import { CookieSettingsButton } from '../../components/CookieConsent';
+import { DocBody, SubHero, type TocItem } from '../../components/SubPage';
+
+const TOC: TocItem[] = [
+  { id: 'who-we-are', label: '1. Who we are' },
+  { id: 'information', label: '2. Information we collect' },
+  { id: 'how-collected', label: '3. How we collect it' },
+  { id: 'why', label: '4. Why we use it' },
+  { id: 'photos', label: '5. Photos, videos and marketing' },
+  { id: 'who-sees', label: '6. Who can see it' },
+  { id: 'third-parties', label: '7. Third-party services' },
+  { id: 'gps', label: '8. GPS tracking' },
+  { id: 'website', label: '9. Our website' },
+  { id: 'retention', label: '10. How long we keep it' },
+  { id: 'protection', label: '11. Protecting it' },
+  { id: 'rights', label: '12. Your rights' },
+  { id: 'requests', label: '13. Contact and privacy requests' },
+  { id: 'npc', label: '14. Complaints to the NPC' },
+  { id: 'changes', label: '15. Changes' },
+];
 
 export default function PrivacyPolicy() {
   return (
     <>
-<a className="legal-back" href="/">← Back to SHAMA</a><h1>Privacy Policy</h1><p className="legal-dates">Effective 8 December 2026 · Last updated 11 December 2026</p><p className="legal-lede">SHAMA Travel and Tours respects your privacy. This policy explains what personal information we collect when you ask about, book or use our car and van rental services, why we need it, who can see it, how long we keep it, and the rights you have under the Data Privacy Act of 2012 (Republic Act No. 10173).</p><nav className="legal-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#who-we-are">1. Who we are</a></li><li><a href="#information">2. Information we collect</a></li><li><a href="#how-collected">3. How we collect it</a></li><li><a href="#why">4. Why we use it</a></li><li><a href="#photos">5. Photos, videos and marketing</a></li><li><a href="#who-sees">6. Who can see it</a></li><li><a href="#third-parties">7. Third-party services</a></li><li><a href="#gps">8. GPS tracking</a></li><li><a href="#website">9. Our website</a></li><li><a href="#retention">10. How long we keep it</a></li><li><a href="#protection">11. Protecting it</a></li><li><a href="#rights">12. Your rights</a></li><li><a href="#requests">13. Contact and privacy requests</a></li><li><a href="#npc">14. Complaints to the NPC</a></li><li><a href="#changes">15. Changes</a></li></ol></nav>
+      <SubHero
+        crumb="Privacy Policy"
+        title={<>Privacy <span className="hollow">policy</span></>}
+        meta="Effective 8 December 2026 · Last updated 11 December 2026"
+        lede={<>SHAMA Travel and Tours respects your privacy. This policy explains what personal information we collect when you ask about, book or use our car and van rental services, why we need it, who can see it, how long we keep it, and the rights you have under the Data Privacy Act of 2012 (Republic Act No. 10173).</>}
+      />
+      <DocBody toc={TOC}>
 <section id="who-we-are"><h2>1. Who we are</h2>
 <p>SHAMA Travel and Tours is a car and van rental business established in 2023 and based in Cebu City, Philippines. We provide self-drive car rentals and transportation with driver and fuel. For the information described here, SHAMA is the <strong>personal information controller</strong>: we decide how and why it is used.</p>
 <p>Our team communicates in English, Filipino and Cebuano. You can contact us about privacy in any of these languages.</p>
@@ -120,6 +145,7 @@ export default function PrivacyPolicy() {
 <p>We’ll update this policy when our services, the way we handle information, our website technology or the law changes. The dates at the top show the current version. Significant changes will be highlighted on this page.</p>
 </section>
 <p className="legal-other">See also our <a href="/booking-terms/">Booking Terms &amp; Conditions</a>.</p>
+      </DocBody>
     </>
   );
 }
