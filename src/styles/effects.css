@@ -121,7 +121,7 @@
   @media (min-width: 1025px) { .motion-ready .fleet-item.fleet-item[data-reveal] { --d: calc(var(--c4, 0) * 140ms); } }
   @media screen { .motion-ready .fleet-item[data-reveal]:not(.is-in) { opacity: 0; } }
   .motion-ready .fleet-item.fleet-item[data-reveal].is-in { animation: fleet-rise 900ms var(--ease) var(--d) backwards; }
-  .motion-ready .fleet-item.is-in > :first-child img { animation: fleet-settle 1.6s var(--ease) var(--d) backwards; }
+  .motion-ready .fleet-item.is-in > :first-child img:first-child { animation: fleet-settle 1.6s var(--ease) var(--d) backwards; }
   @keyframes fleet-rise { from { opacity: 0; translate: 0 32px; } }
   @keyframes fleet-settle { from { scale: 1.08; } }
 

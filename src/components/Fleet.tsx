@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FLEET, modeLabel, type Vehicle } from '../data/fleet';
-import { useReveal } from '../lib/motion';
+import { motionReady, useReveal } from '../lib/motion';
 import { ArrowRight, LuggageIcon, SeatsIcon } from './icons';
 import VehicleDialog from './VehicleDialog';
 
@@ -11,6 +11,7 @@ import VehicleDialog from './VehicleDialog';
  * "Vehicle details" panel when the vehicle is clicked.
  * With motion, once: each card rises in while its photo settles from a slight zoom (effects.css). --c is the
  * card's column, so a row sweeps left to right whichever way the grid wraps.
+ * Hovering a card with a mouse plays the vehicle's other photos (CardPhoto).
  */
 export default function Fleet() {
   const [selected, setSelected] = useState<Vehicle | null>(null);
@@ -39,11 +40,7 @@ export default function Fleet() {
               onClick={e => { if (!(e.target as Element).closest('a')) show(v); }}
             >
               <div className="relative aspect-4/3 overflow-hidden rounded-[12px] bg-[#e4e4e6]" /* landscape frame: the whole vehicle fits */>
-                <img
-                  className="block size-full object-cover transition-[scale] duration-700 ease-shama motion-reduce:transition-none group-hover:scale-[1.045] motion-reduce:group-hover:scale-100"
-                  style={{ objectPosition: `center ${v.cardY ?? '50%'}` }}
-                  src={v.photos[0].src} alt={v.photos[0].alt} loading="lazy" decoding="async" width={v.photos[0].width} height={v.photos[0].height}
-                />
+                <CardPhoto v={v} />
                 <span
                   className="absolute right-3 bottom-3 grid size-10 place-items-center max-[560px]:right-2 max-[560px]:bottom-2 max-[560px]:size-8 rounded-full bg-white text-ink shadow-[0_4px_14px_#0002] transition-[translate,opacity] duration-(--hover-time) ease-shama motion-reduce:transition-none [@media(hover:hover)]:translate-y-1.5 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100"
                   aria-hidden="true"
@@ -98,5 +95,60 @@ export default function Fleet() {
         returnFocusTo={() => (selected ? openers.current.get(selected.name) ?? null : null)}
       />
     </section>
+  );
+}
+
+const FIRST = 600, HOLD = 2600, FADE = 1100; // ms: pause before the first change, time per photo, cross-fade
+
+/**
+ * A card's photo. With a mouse and motion allowed, hovering the card plays the vehicle's other photos
+ * as a slow cross-fade (each new photo fades in over the last, so there is no dip in between), and
+ * leaving fades back to the first. The extra photos are only added, and downloaded, on the first hover.
+ */
+function CardPhoto({ v }: { v: Vehicle }) {
+  const box = useRef<HTMLDivElement>(null);
+  const layers = useRef<(HTMLImageElement | null)[]>([]);
+  const [armed, setArmed] = useState(false);
+  const [shown, setShown] = useState(0);
+  const firstPosition = { objectPosition: `center ${v.cardY ?? '50%'}` };
+
+  useEffect(() => {
+    const card = box.current?.closest('article');
+    if (!card || v.photos.length < 2 || !motionReady()) return;
+    let timer = 0, at = 0;
+    const step = (wait: number) => {
+      timer = window.setTimeout(() => {
+        const next = (at + 1) % v.photos.length, img = layers.current[next];
+        if (!img?.complete || !img.naturalWidth) return step(300); // still downloading: try again shortly
+        at = next; setShown(next); step(HOLD);
+      }, wait);
+    };
+    const enter = (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; setArmed(true); clearTimeout(timer); step(FIRST); };
+    const leave = () => { clearTimeout(timer); at = 0; setShown(0); };
+    card.addEventListener('pointerenter', enter);
+    card.addEventListener('pointerleave', leave);
+    return () => { clearTimeout(timer); card.removeEventListener('pointerenter', enter); card.removeEventListener('pointerleave', leave); };
+  }, [v.photos.length]);
+
+  return (
+    <div ref={box} className="relative size-full transition-[scale] duration-700 ease-shama motion-reduce:transition-none group-hover:scale-[1.045] motion-reduce:group-hover:scale-100">
+      <img
+        className="block size-full object-cover" style={firstPosition}
+        src={v.photos[0].src} alt={v.photos[0].alt} loading="lazy" decoding="async" width={v.photos[0].width} height={v.photos[0].height}
+      />
+      {armed && v.photos.map((photo, i) => (
+        <img
+          key={photo.src} ref={el => { layers.current[i] = el; }} src={photo.src} alt="" aria-hidden="true" decoding="async"
+          className="absolute inset-0 size-full object-cover"
+          style={{
+            ...(i === 0 ? firstPosition : null),
+            // The incoming photo fades in on top; the one it covers drops out once hidden.
+            ...(i === shown
+              ? { opacity: 1, zIndex: 2, transition: `opacity ${FADE}ms ease-in-out` }
+              : { opacity: 0, zIndex: 1, transition: `opacity 0s ${FADE}ms` }),
+          }}
+        />
+      ))}
+    </div>
   );
 }
