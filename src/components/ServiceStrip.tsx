@@ -24,17 +24,17 @@ const SERVICES: Service[] = [
   },
 ];
 
-/** The four services as icons, right under the hero. Their lines trace themselves in once. */
+/** The four services as icons, under the destination photos, in ink on white. Their lines trace themselves in once. */
 export default function ServiceStrip() {
   const { openBooking, setInquiry } = useBooking();
   const row = useRef<HTMLDivElement>(null);
   useReveal(row, ':scope > .service-link');
 
   return (
-    <nav className="bg-white" id="packages" aria-label="Our services">
+    <nav className="relative bg-white text-ink" id="packages" aria-label="Services at a glance">
       <div
         ref={row}
-        className="wrap grid grid-cols-4 gap-[clamp(12px,2vw,32px)] py-[clamp(26px,3vw,40px)] tab:py-(--strip-pad) max-[560px]:grid-cols-2 max-[560px]:gap-y-[18px]"
+        className="wrap grid grid-cols-4 items-stretch py-[clamp(32px,4vw,56px)] max-[560px]:grid-cols-2 max-[560px]:gap-y-6"
       >
         {SERVICES.map(service => {
           const trip = 'trip' in service ? service.trip : undefined;
@@ -42,7 +42,7 @@ export default function ServiceStrip() {
             <a
               key={service.name}
               href={'href' in service ? service.href : '#contact'}
-              className="service-link group grid justify-items-center gap-3 rounded-lg px-1.5 py-2 text-center text-ink no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111] tab:gap-2 tab:p-1.5"
+              className="service-link group grid content-start justify-items-center gap-3.5 rounded-lg border-l border-ink/12 px-3 py-2 text-center text-ink no-underline first:border-l-0 max-[560px]:border-l-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
               {...(trip && {
                 'data-booking-opener': '',
                 'aria-haspopup': 'dialog' as const,
@@ -55,12 +55,12 @@ export default function ServiceStrip() {
               })}
             >
               <svg
-                className="service-icon size-10 fill-none stroke-current stroke-[1.35] [stroke-linecap:round] [stroke-linejoin:round] transition-[translate] duration-350 ease-shama group-hover:-translate-y-1"
-                viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"
+                className="service-icon size-13 fill-none stroke-current stroke-[1.25] [stroke-linecap:round] [stroke-linejoin:round] transition-[translate,scale] duration-350 ease-shama group-hover:-translate-y-1 motion-safe:group-hover:scale-[1.06] motion-reduce:transition-none max-[560px]:size-11"
+                viewBox="0 0 24 24" width="52" height="52" aria-hidden="true" focusable="false"
               >
                 {service.icon}
               </svg>
-              <span className="max-w-[18ch] text-[.875rem] leading-[1.35] font-[550] tracking-[-.005em] text-[#333] underline decoration-transparent underline-offset-5 transition-colors duration-250 group-hover:text-[#111] group-hover:decoration-current tab:max-w-[30ch] max-[560px]:text-base">
+              <span className="relative max-w-[20ch] lg:max-w-[32ch] after:absolute after:top-0 after:left-full after:ml-1.5 after:opacity-0 after:content-['→'] after:transition-[opacity,translate] after:duration-(--hover-time) group-hover:after:translate-x-1 group-hover:after:opacity-100 motion-reduce:after:transition-none text-[.9675rem] leading-[1.35] font-semibold tracking-[-.005em] text-[#3a3a3c] underline decoration-transparent underline-offset-5 transition-colors duration-250 group-hover:text-ink group-hover:decoration-current max-[560px]:text-[.9375rem]">
                 {service.name}
               </span>
             </a>

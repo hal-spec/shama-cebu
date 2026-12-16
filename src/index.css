@@ -4,6 +4,7 @@
 @import "./styles/effects.css";
 @import "./styles/journey.css";
 @import "./styles/legal.css";
+@import "./styles/hero.css";
 
 /* ==========================================================================
    SHAMA design tokens. Breakpoints follow the original site's media queries:
@@ -19,8 +20,15 @@
   --breakpoint-xl: 1025px;
 
   --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", var(--font-sans); /* the hero's headline and line under it only */
 
-  --color-ink: #151515;
+  /* Ink: the one near-black for text, dark buttons and dark tiles (merged from #111 / #151515 / #141414). */
+  --color-ink: #111;
+  /* Paper: light text and controls on the dark surfaces. Graphite: raised dark controls (close and arrow buttons).
+     Muted: secondary labels on light backgrounds (vehicle type, step numbers on white). */
+  --color-paper: #fafafa;
+  --color-graphite: #252525;
+  --color-muted: #6a6a6a;
   --color-night: #101012;
   --color-header: #050505;
   --color-pale: #f5f5f5;
@@ -43,15 +51,17 @@
   --stagger: 80ms;
   --nav-time: 350ms;
 }
-/* First screen on tablets and up: the hero plus the whole service strip fit the visible height. */
-@media (min-width: 741px) {
-  :root { --strip-pad: clamp(12px, 2.2vh, 26px); --strip-h: calc(var(--strip-pad) * 2 + 106px); }
-}
 
 /* Inter, self-hosted. Latin-ext covers the peso sign. License: /fonts/Inter-OFL.txt */
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20B0, U+20B2-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-peso-wght-normal.woff2) format("woff2"); unicode-range: U+20B1; }
+/* Archivo (OFL), cut down to capitals, digits and a little punctuation. Upright: semi-condensed, weights 400–700, for headings.
+   Italic: condensed at weight 850, for the hero wordmark. */
+/* Plus Jakarta Sans (OFL), latin, variable 200–800: the hero headline and its paragraph. Preloaded; block, so the text never re-flows from a fallback. */
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: block; src: url(/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "SHAMA Display"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/archivo-shama.woff2) format("woff2"); }
+@font-face { font-family: "SHAMA Display"; font-style: italic; font-weight: 100 900; font-display: block; src: url(/fonts/archivo-shama-italic.woff2) format("woff2"); }
 
 @layer base {
   html {
@@ -72,6 +82,10 @@
   h2 { font-size: clamp(2rem, 3.1vw, 3.3rem); letter-spacing: -.052em; line-height: 1.08; font-weight: 600; }
   h3 { font-size: 1.25rem; line-height: 1.22; letter-spacing: -.01em; font-weight: 600; }
   html:has(dialog[open]) { overflow: hidden; }
+  /* Browser surfaces in the house palette: ink selection, ink caret. */
+  ::selection { background: var(--color-ink); color: #fff; }
+  :is(.text-white, .scheme-dark, .cookie-bar) ::selection { background: #f2f2f2; color: var(--color-ink); } /* on the dark surfaces */
+  input, textarea { caret-color: currentColor; }
   @media (max-width: 740px) {
     body { overflow-wrap: break-word; }
   }
@@ -82,16 +96,20 @@
   .section { padding-block: clamp(48px, 6vw, 90px); }
   @media (max-width: 740px) { .section { padding-block: 44px; } }
 
-  /* Eyebrow label above section headings */
-  .label { display: block; margin: 0 0 12px; font-size: .875rem; font-weight: 500; letter-spacing: .01em; color: #555; }
-  .on-dark .label { color: #c6c6c8; }
+
+  /* The hero's typeface, upright and calmer, in capitals for headings; .hollow inside it draws letters as a white line. */
+  .display { font-family: "SHAMA Display", Inter, sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; line-height: 1; }
+  /* Section headings: the hero wordmark's face, solid words then outlined ones (Book it your way, Fleet, …). */
+  h2.display { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 500; }
+  :is(.road-light, .fade-to-light, #destinations) { --hollow-stroke: var(--color-ink); }
+  .display .hollow, .display.hollow { color: transparent; -webkit-text-stroke: max(1.25px, .022em) var(--hollow-stroke, #fff); }
 
   /* Buttons */
   .btn {
     position: relative; isolation: isolate; display: inline-block; padding: 11px 18px; border-radius: 12px;
-    background: #fafafa; color: #101010; font-weight: 600; font-size: .94rem; text-decoration: none;
+    background: var(--color-paper); color: #101010; font-weight: 600; font-size: .94rem; text-decoration: none;
   }
-  .btn:hover { background: #dedede; color: #111; }
+  .btn:hover { background: #dedede; color: var(--color-ink); }
   .btn-outline {
     display: inline-block; padding: 11px 18px; border-radius: 12px; border: 1px solid #777; color: white;
     font-weight: 600; font-size: .94rem; text-decoration: none;
@@ -108,3 +126,6 @@
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
+
+/* The cookie bar hands focus to <main> when it closes: no ring around the whole page. */
+main[tabindex="-1"]:focus { outline: none; }

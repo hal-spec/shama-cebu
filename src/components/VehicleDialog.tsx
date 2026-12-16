@@ -41,7 +41,7 @@ export default function VehicleDialog({ vehicle, open, onClose, returnFocusTo }:
       className="panel m-auto max-h-[88dvh] w-[min(600px,calc(100%_-_24px))] overflow-auto overscroll-contain rounded-[26px] border-0 bg-white p-0 text-[#161616] shadow-[0_20px_90px_#0005] max-md:max-h-[92dvh] max-md:w-[calc(100%_-_16px)] max-md:rounded-[20px]"
     >
       <form method="dialog" className="absolute top-3 right-3 z-3 m-0">
-        <button className="size-10 cursor-pointer rounded-full border-0 bg-white text-[1.4rem] leading-none text-[#111] shadow-[0_1px_6px_rgba(0,0,0,.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]" aria-label="Close vehicle details" autoFocus>
+        <button className="size-10 cursor-pointer rounded-full border-0 bg-white text-[1.4rem] leading-none text-ink shadow-[0_1px_6px_rgba(0,0,0,.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" aria-label="Close vehicle details" autoFocus>
           ×
         </button>
       </form>
@@ -49,7 +49,7 @@ export default function VehicleDialog({ vehicle, open, onClose, returnFocusTo }:
         <>
           <PhotoCarousel key={v.name} vehicle={v} />
           <div className="px-6 pt-5 pb-2 max-md:px-[18px] max-md:pt-4 max-md:pb-1">
-            <p className="m-0 text-[.6875rem] leading-[1.3] font-semibold tracking-[.1em] text-[#6a6a6a] uppercase max-md:text-[.8125rem] max-md:tracking-[.08em]">Toyota · {v.kind}</p>
+            <p className="m-0 text-[.6875rem] leading-[1.3] font-semibold tracking-[.1em] text-muted uppercase max-md:text-[.8125rem] max-md:tracking-[.08em]">Toyota · {v.kind}</p>
             <h2 id="vehicle-title" className="mt-1 text-[clamp(1.5rem,4.2vw,1.875rem)] leading-[1.15] tracking-[-.035em]">{v.name}</h2>
             <p className="mt-1.5 text-[.9375rem] leading-normal text-[#555] max-md:text-base">{v.about}</p>
             <ul className="mt-[18px] flex flex-wrap gap-x-[22px] gap-y-2.5 max-md:mt-3.5 max-md:grid max-md:grid-cols-2 max-md:gap-x-3.5" aria-label="Specifications">
@@ -60,7 +60,7 @@ export default function VehicleDialog({ vehicle, open, onClose, returnFocusTo }:
             </ul>
             <RentalOptions vehicle={v} />
             <details className="mt-1" open={moreOpen} onToggle={e => setMoreOpen(e.currentTarget.open)}>
-              <summary className="chevron flex min-h-12 cursor-pointer items-center justify-between text-[.9375rem] font-[550] text-[#222] focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111] max-md:text-base">
+              <summary className="chevron flex min-h-12 cursor-pointer items-center justify-between text-[.9375rem] font-[550] text-[#222] focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink max-md:text-base">
                 Rental details &amp; requirements
               </summary>
               <div className="pt-0.5 pb-2.5 text-[.875rem] leading-normal text-[#444] max-md:text-base" onClick={e => { if ((e.target as Element).closest('a[href]')) close(); }}>
@@ -92,7 +92,7 @@ export default function VehicleDialog({ vehicle, open, onClose, returnFocusTo }:
 
 function Spec({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <li className="inline-flex items-center gap-[7px] text-[.875rem] leading-[1.3] text-[#2a2a2a] max-md:text-base [&_svg]:flex-none [&_svg]:text-[#6a6a6a]">
+    <li className="inline-flex items-center gap-[7px] text-[.875rem] leading-[1.3] text-[#2a2a2a] max-md:text-base [&_svg]:flex-none [&_svg]:text-muted">
       {icon}<span>{children}</span>
     </li>
   );
@@ -114,8 +114,8 @@ function RentalOptions({ vehicle: v }: { vehicle: Vehicle }) {
           key={name}
           className={`py-3.5 ${i === 0 && options.length > 1 ? 'pr-[18px] max-md:pr-3.5' : ''} ${i > 0 ? 'border-l border-[#e6e6e4] pl-[18px] max-md:pl-3.5 max-[340px]:border-t max-[340px]:border-l-0 max-[340px]:pl-0' : ''}`}
         >
-          <p className="text-[.6875rem] leading-[1.3] font-semibold tracking-[.1em] text-[#6a6a6a] uppercase max-md:text-[.8125rem] max-md:tracking-[.08em]">{name}</p>
-          <p className="mt-1 text-[1.0625rem] font-[650] tracking-[-.015em] text-[#111]">{price}</p>
+          <p className="text-[.6875rem] leading-[1.3] font-semibold tracking-[.1em] text-muted uppercase max-md:text-[.8125rem] max-md:tracking-[.08em]">{name}</p>
+          <p className="mt-1 text-[1.0625rem] font-[650] tracking-[-.015em] text-ink">{price}</p>
           <p className="mt-0.5 text-[.8125rem] leading-[1.4] text-[#666] max-md:text-base">{note}</p>
         </div>
       ))}
@@ -146,7 +146,7 @@ function MoreDetails({ vehicle: v }: { vehicle: Vehicle }) {
     <>
       {items.map(([title, lines], i) => (
         <div key={title}>
-          <h3 className={`mb-1 text-[.8125rem] font-semibold text-[#111] max-md:text-base ${i ? 'mt-3' : ''}`}>{title}</h3>
+          <h3 className={`mb-1 text-[.8125rem] font-semibold text-ink max-md:text-base ${i ? 'mt-3' : ''}`}>{title}</h3>
           <ul className="list-disc pl-[1.1em] [&>li+li]:mt-[3px]">
             {lines.map(line => <li key={line}>{line}</li>)}
           </ul>
@@ -194,7 +194,7 @@ function PhotoCarousel({ vehicle: v }: { vehicle: Vehicle }) {
           <button
             key={dir}
             type="button"
-            className="pointer-events-auto size-11 cursor-pointer border-0 bg-transparent p-0 text-[1.45rem] leading-none font-semibold text-white [text-shadow:0_1px_3px_#111,0_0_2px_#111] hover:[text-shadow:0_1px_4px_#000,0_0_2px_#000] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+            className="pointer-events-auto size-11 cursor-pointer border-0 bg-transparent p-0 text-[1.45rem] leading-none font-semibold text-white [text-shadow:0_1px_3px_var(--color-ink),0_0_2px_var(--color-ink)] hover:[text-shadow:0_1px_4px_#000,0_0_2px_#000] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
             aria-label={`${dir < 0 ? 'Previous' : 'Next'} ${v.name} photo`}
             onClick={() => step(dir)}
           >

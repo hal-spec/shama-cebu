@@ -38,10 +38,10 @@
 Mactan-Cebu International Airport transfers; Cebu City pier and port transfers; Hagnaya Port and Maya Port transfers; Cebu City tours; uphill, Busay and mountain tours; combined city and mountain tours; Cordova; Simala; Moalboal; Badian and Kawasan Falls; Oslob; northern and southern Cebu trips; wedding and event transportation; corporate and private transportation. Itineraries are customized to each customer.
 
 ## Pages
-- [Home: fleet, services, rates, FAQ and contact](https://shama-cebu.netlify.app/)
-- [Cebu airport and pier transfers](https://shama-cebu.netlify.app/airport-pier-transfers/)
-- [Van rental with driver in Cebu](https://shama-cebu.netlify.app/van-rental-with-driver/)
-- [Self-drive car rental in Cebu](https://shama-cebu.netlify.app/self-drive-car-rental/)
-- [Cebu tours and day trips with a driver](https://shama-cebu.netlify.app/cebu-tour-transport/)
-- [Booking Terms & Conditions: reservation fee, payment, cancellation, with-driver and self-drive rules and charges](https://shama-cebu.netlify.app/booking-terms/)
-- [Privacy Policy: personal information, GPS vehicle tracking and data privacy rights](https://shama-cebu.netlify.app/privacy-policy/)
+- [Home: fleet, services, rates, FAQ and contact](https://shama-cebu.vercel.app/)
+- [Cebu airport and pier transfers](https://shama-cebu.vercel.app/airport-pier-transfers/)
+- [Van rental with driver in Cebu](https://shama-cebu.vercel.app/van-rental-with-driver/)
+- [Self-drive car rental in Cebu](https://shama-cebu.vercel.app/self-drive-car-rental/)
+- [Cebu tours and day trips with a driver](https://shama-cebu.vercel.app/cebu-tour-transport/)
+- [Booking Terms & Conditions: reservation fee, payment, cancellation, with-driver and self-drive rules and charges](https://shama-cebu.vercel.app/booking-terms/)
+- [Privacy Policy: personal information, GPS vehicle tracking and data privacy rights](https://shama-cebu.vercel.app/privacy-policy/)

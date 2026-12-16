@@ -3,31 +3,39 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState, type
 /**
  * Shared booking state:
  * - the "Book your ride" panel (opened by Book now, Get my trip quote, Get a quote, …),
- * - the vehicle picked in its quote form,
+ * - the rental arrangement and vehicle picked in its quote form,
  * - the inquiry chosen from a service link, shown above the footer contact icons.
  */
 type Booking = {
   open: boolean;
   /** Opens the panel. `returnTo` gets focus back when it closes. */
-  openBooking: (returnTo?: HTMLElement | null, vehicle?: string) => void;
+  openBooking: (returnTo?: HTMLElement | null, vehicle?: string, service?: Service) => void;
   onBookingClosed: () => void;
   vehicle: string;
   setVehicle: (name: string) => void;
+  service: Service;
+  setService: (service: Service) => void;
   inquiry: string | null;
   setInquiry: (subject: string) => void;
 };
+
+/** The three rental arrangements, as the site names them. */
+export const SERVICES = ['All-in', 'Unit and Driver Only', 'Self-drive'] as const;
+export type Service = (typeof SERVICES)[number];
 
 const BookingContext = createContext<Booking | null>(null);
 
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [vehicle, setVehicle] = useState('');
+  const [service, setService] = useState<Service>('All-in');
   const [inquiry, setInquiry] = useState<string | null>(null);
   const returnTo = useRef<HTMLElement | null>(null);
 
-  const openBooking = useCallback((target?: HTMLElement | null, name?: string) => {
+  const openBooking = useCallback((target?: HTMLElement | null, name?: string, arrangement?: Service) => {
     returnTo.current = target ?? (document.activeElement as HTMLElement | null);
     if (name) setVehicle(name);
+    if (arrangement) setService(arrangement);
     setOpen(true);
   }, []);
   const onBookingClosed = useCallback(() => {
@@ -36,8 +44,8 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ open, openBooking, onBookingClosed, vehicle, setVehicle, inquiry, setInquiry }),
-    [open, openBooking, onBookingClosed, vehicle, inquiry],
+    () => ({ open, openBooking, onBookingClosed, vehicle, setVehicle, service, setService, inquiry, setInquiry }),
+    [open, openBooking, onBookingClosed, vehicle, service, inquiry],
   );
   return <BookingContext.Provider value={value}>{children}</BookingContext.Provider>;
 }

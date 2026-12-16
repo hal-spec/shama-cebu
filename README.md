@@ -12,7 +12,7 @@ npm run preview   # serve dist/ locally
 npm run check:consent  # after a build: proves no tracking runs before "Accept" (uses your Chrome)
 ```
 
-Deploy the `dist/` folder, for example on Netlify (publish directory `dist`, build command `npm run build`).
+Hosted on Vercel at https://shama-cebu.vercel.app: every push to GitHub's main branch deploys (settings in `vercel.json`: build `npm run build`, output `dist`).
 
 ## How it fits together
 
@@ -36,3 +36,17 @@ Deploy the `dist/` folder, for example on Netlify (publish directory `dist`, bui
   - `data-motion="off"` turns off every animation.
   - `data-journey="off"` hides the SHAMA Journey.
 - **Analytics:** GA4 and Plerdy load only after a visitor taps "Accept" on the cookie bar (`src/lib/analytics.ts`).
+- **Home hero:**
+  - Three stacked layers make the giant "SHAMA" sit behind the van: `public/hero-photo.webp` (the photo), the word, and `public/hero-front.webp` (the van and everything below its roof, transparent above).
+  - Layout and motion are in `src/styles/hero.css` and `src/components/Hero.tsx`.
+  - Both images are made from the full-size original `art/hero-bridge.png` (not deployed) by `node scripts/hero-layers.mjs`. To use another photo, run `node scripts/hero-layers.mjs path/to/photo.png`, then adjust `--ratio` and the word's `bottom` in `hero.css`.
+- **Booking:** the quote form (`src/components/QuoteForm.tsx`) writes the customer's message and opens Messenger, Viber, SMS or email. Nothing is stored or sent by the website itself.
+
+## Going back to the previous design
+
+The design before the 2026-12-12 redesign is saved two ways:
+
+- **In Git:** the tag `before-redesign`. To see it, run `git checkout before-redesign`. To return the project to it for good, run `git reset --hard before-redesign`; this throws away later changes, so commit or copy them first.
+- **As a read-only zip:** `../../restore-points/SHAMA React site before redesign 2026-12-12.zip`. Unzip it anywhere, then run `npm ci` and `npm run build`.
+
+The live site keeps every earlier deploy too: in Vercel, open Deployments, pick one and choose Promote to Production (or Instant Rollback).

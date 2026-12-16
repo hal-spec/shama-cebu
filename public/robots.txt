@@ -25,4 +25,4 @@ User-agent: CCBot
 User-agent: Meta-ExternalAgent
 Allow: /
 
-Sitemap: https://shama-cebu.netlify.app/sitemap.xml
+Sitemap: https://shama-cebu.vercel.app/sitemap.xml

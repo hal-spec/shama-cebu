@@ -36,9 +36,9 @@ export default function ContactReach({ variant }: { variant: 'footer' | 'panel' 
     : 'size-[52px] [&_svg]:size-[26px]';
   const button =
     `grid place-items-center rounded-full border border-[#646467] bg-[#19191b] text-white cursor-pointer no-underline ${icon} ` +
-    'hover:bg-[#f7f7f7] hover:text-[#141414] motion-safe:transition-[translate,scale,background-color,color] motion-safe:duration-(--hover-time) ' +
+    'hover:bg-[#f7f7f7] hover:text-ink motion-safe:transition-[translate,scale,background-color,color] motion-safe:duration-(--hover-time) ' +
     'motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-96 focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-3';
-  const openButton = '[details[open]>&]:bg-[#f7f7f7] [details[open]>&]:text-[#141414]';
+  const openButton = '[details[open]>&]:bg-[#f7f7f7] [details[open]>&]:text-ink';
   const menuBox =
     'number-menu absolute left-0 z-2 min-w-max rounded-[14px] bg-white p-[5px] text-[#181818] shadow-[0_5px_22px_#0004] ' +
     (footer ? 'bottom-[calc(100%_+_8px)]' : 'top-[calc(100%_+_6px)]');

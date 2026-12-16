@@ -1,5 +1,6 @@
 // Home page copy that is shaped as lists: FAQ, reviews, destinations, service options.
 import type { ReactNode } from 'react';
+import type { Service } from '../lib/booking';
 import { ADDRESS, MAPS } from './contact';
 
 export type FaqCategory = { title: string; items: { q: string; a: ReactNode }[] };
@@ -57,21 +58,33 @@ export const REVIEWS: Review[] = [
 
 export const REVIEW_SCORE = { score: '5.0', count: 12 };
 
+/** photo: file name in /public/destinations (plus a -540 version), or '' while the photo is still to come (an empty dark tile shows). */
 export type Destination = { key: string; title: string; text: string; photo: string; alt: string };
 
 export const DESTINATIONS: Destination[] = [
   { key: 'city', title: 'Cebu City', photo: 'cebu-city-magellans-cross', text: 'Discover Cebu’s rich history, from Magellan’s Cross to its timeless heritage landmarks.', alt: 'Magellan’s Cross in Cebu City: the octagonal stone kiosk with its tiled roof, framed by palm trees' },
   { key: 'highlands', title: 'The Highlands', photo: 'highlands-tops-lookout', text: 'Escape to the highlands for cool mountain views, colorful gardens, and breathtaking hilltop sights.', alt: 'Tops Lookout in Busay at dusk: the circular viewing deck lit up above the mountains of Cebu' },
-  { key: 'around', title: 'Around Cebu', photo: 'around-cebu-moalboal', text: 'Go beyond the city and experience Cebu’s beautiful coastlines, waterfalls, and unforgettable destinations.', alt: 'Aerial view of the Moalboal coastline, with outrigger boats on clear turquoise water' },
-  { key: 'coast', title: 'Islands & Coast', photo: 'islands-coast-cclex-night', text: 'Find your island escape with crystal-clear waters, scenic coastlines, and relaxing seaside adventures.', alt: 'Cebu City lit up at night, with the CCLEX bridge to Cordova glowing across the water' },
+  { key: 'around', title: 'Around Cebu', photo: 'around-cebu-waterfall', text: 'Discover Cebu beyond the city, from scenic mountain roads and cool highlands to charming countryside escapes and breathtaking viewpoints.', alt: 'A waterfall pouring over mossy rocks into a turquoise pool, surrounded by jungle' },
+  { key: 'coast', title: 'Islands & Coast', photo: 'around-cebu-moalboal', text: 'Find your island escape with crystal-clear waters, scenic coastlines, and relaxing seaside adventures.', alt: 'Aerial view of the Moalboal coastline, with outrigger boats on clear turquoise water' },
 ];
 
-export type ServiceOption = { title: string; text: string; cta: string; href: string; trip?: string };
+/** The three rental arrangements, in the order of the tiles under the hero. */
+export type ServiceOption = { service: Service; title: string; text: string; cta: string };
 
 export const SERVICE_OPTIONS: ServiceOption[] = [
-  { title: 'All-in package', text: 'Vehicle, driver, and fuel. Get a quote based on your destination and travel hours.', cta: 'Explore all-in options', href: '#fleet' },
-  { title: 'Self-drive', text: 'Choose a hybrid sedan or Grandia van. Compare daily rates for your preferred unit.', cta: 'See self-drive rates', href: '#fleet' },
-  { title: 'Unit and Driver Only', text: 'Book a vehicle with a driver. Fuel is separate. Send your route and travel date for a quote.', cta: 'Request a quote', href: '#contact', trip: 'Unit and Driver Only' },
+  { service: 'All-in', title: 'All-in package', text: 'Vehicle, driver, and fuel included.', cta: 'Get an All-in Quote' },
+  { service: 'Unit and Driver Only', title: 'Vehicle and Driver Only', text: 'Travel with a professional local driver.', cta: 'Request a Quote' },
+  { service: 'Self-drive', title: 'Self-drive', text: 'Explore Cebu at your own pace.', cta: 'Get a Self-Drive Quote' },
+];
+
+/** Line icons for the three arrangements, in SERVICE_OPTIONS order (24 × 24 viewBox, round strokes; the <svg> is the caller's). */
+export const SERVICE_ICONS = [
+  // All-in: fuel included
+  <><path d="M3 22h12M4 9h10" /><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18" /><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5" /></>,
+  // Vehicle and driver: a driver
+  <><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></>,
+  // Self-drive: a car
+  <><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></>,
 ];
 
 export const STEPS = [

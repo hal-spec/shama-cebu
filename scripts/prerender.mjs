@@ -15,7 +15,7 @@ const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const { render, paths } = await import(pathToFileURL(path.join(server, 'entry-server.js')).href);
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const OG_IMAGE = 'https://shama-cebu.netlify.app/og-image.jpg';
+const OG_IMAGE = 'https://shama-cebu.vercel.app/og-image.jpg';
 
 function headTags(head, pathname) {
   const t = [`<title>${esc(head.title)}</title>`];
@@ -40,7 +40,7 @@ function headTags(head, pathname) {
       `<meta name="twitter:image" content="${OG_IMAGE}">`,
     );
   }
-  if (pathname === '/') t.push(`<link rel="preload" href="/cebu-hero.webp" as="image" type="image/webp" fetchpriority="high">`);
+  if (pathname === '/') t.push(`<link rel="preload" href="/hero-photo.webp" as="image" type="image/webp" fetchpriority="high">`);
   // JSON-LD comes from the original pages unchanged; "</" can't appear inside the script tag.
   if (head.jsonLd) t.push(`<script type="application/ld+json">${head.jsonLd.replace(/<\//g, '<\\/')}</script>`);
   return t.join('');

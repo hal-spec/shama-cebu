@@ -8,9 +8,9 @@
   .journey-tab {
     position: fixed; right: 0; top: 50%; z-index: 850; display: flex; flex-direction: column; align-items: center; gap: 10px;
     padding: 16px 11px 18px 13px; border: 1px solid rgba(255,255,255,.22); border-right: 0; border-radius: 999px 0 0 999px;
-    background: #111; color: #fff; cursor: pointer; translate: 5px -50%;
+    background: var(--color-ink); color: #fff; cursor: pointer; translate: 5px -50%;
     box-shadow: 0 6px 22px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.18);
-    transition: translate 350ms cubic-bezier(.2,.7,.2,1), padding 350ms cubic-bezier(.2,.7,.2,1), background-color 250ms ease;
+    transition: translate 350ms cubic-bezier(.2,.7,.2,1), padding 350ms cubic-bezier(.2,.7,.2,1), background-color 250ms ease, opacity 300ms ease;
   }
   .journey-tab-label { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 .6875rem/1 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
   @media (hover: hover) { .journey-tab:hover { translate: 0 -50%; padding-left: 17px; background: #000; } }
@@ -23,6 +23,7 @@
     }
     .journey-tab-label { writing-mode: horizontal-tb; transform: none; font-size: .75rem; letter-spacing: .12em; }
     .journey-tab:focus-visible { translate: none; }
+    .journey-tab.is-tucked:not(:focus-visible) { translate: 0 calc(100% + 32px); opacity: 0; pointer-events: none; }
     html:has(.cookie-bar) .journey-tab { visibility: hidden; }
   }
 
@@ -54,7 +55,7 @@
   .journey-cta p { margin: 0 0 16px; max-width: 38ch; color: #bdbdbd; font-size: 1rem; }
   .journey-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .journey-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 12px; font-weight: 600; font-size: .95rem; text-decoration: none; }
-  .journey-book { background: #fff; color: #111; }
+  .journey-book { background: #fff; color: var(--color-ink); }
   .journey-fleet { border: 1px solid #5f5f5f; color: #eee; }
   .journey-actions a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   @media (hover: hover) { .journey-book:hover { background: #e6e6e6; } .journey-fleet:hover { border-color: #bbb; } }

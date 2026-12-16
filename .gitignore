@@ -26,3 +26,7 @@ dist-server
 
 # Local Netlify folder
 .netlify
+
+# Local tool folders
+.claude
+.vercel

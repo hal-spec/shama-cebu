@@ -54,6 +54,21 @@ export default function Journey() {
     setStill(!motionAllowed());
   }, []);
 
+  // Phones: the pill tucks away while scrolling down (so it never sits on content) and returns on scroll up.
+  useEffect(() => {
+    const el = tab.current;
+    if (!enabled || !el) return;
+    let lastY = scrollY;
+    const onScroll = () => {
+      const y = scrollY;
+      if (Math.abs(y - lastY) < 8) return; // ignore jitter and tiny nudges
+      el.classList.toggle('is-tucked', y > lastY && y > innerHeight * 0.6);
+      lastY = y;
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
+  }, [enabled]);
+
   // Wire the scene drawing once, when the dialog's content first exists.
   useEffect(() => {
     const root = section.current;

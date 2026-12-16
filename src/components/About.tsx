@@ -9,17 +9,16 @@ export default function About() {
   useReveal(faq);
 
   return (
-    <section id="about" className="bg-pale">
+    <section id="about">
       <div className="wrap section grid grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] items-start gap-[clamp(32px,5vw,72px)] max-lg:grid-cols-1">
         <div ref={copy} className="[&>p]:mb-4 [&>p]:max-w-[60ch] [&>p]:text-body [&>p:last-child]:mb-0">
-          <span className="label">About SHAMA</span>
-          <h2 className="mb-5">Cebu-based since 2023.</h2>
+          <h2 className="display mb-5">About <span className="hollow">us</span></h2>
           <p>Established in 2023, SHAMA Travel and Tours is a Cebu-based car and van rental business providing reliable and flexible transportation services for locals, tourists, families, and corporate clients.</p>
           <p>We offer self-drive car rentals and private transportation with experienced drivers. From airport transfers and city tours to provincial trips, business travel, weddings, and special events, we help customers find the right vehicle for their journey.</p>
           <p>Our team communicates in English, Filipino, and Cebuano, making travel coordination easier for both local and international customers.</p>
         </div>
         <div ref={faq} className="faq" id="faq" onClick={onFaqClick}>
-          <h2 className="mb-5 text-[clamp(1.6rem,2.2vw,2.2rem)] tracking-[-.04em]">Frequently asked questions</h2>
+          <h2 className="display mb-5 text-[clamp(1.375rem,2vw,1.875rem)]">Frequently asked <span className="hollow">questions</span></h2>
           {FAQ.map(cat => (
             <details key={cat.title} className="faq-cat">
               <summary>{cat.title}</summary>

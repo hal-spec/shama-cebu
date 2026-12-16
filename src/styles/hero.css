@@ -1,0 +1,106 @@
+/* Home hero: a full-screen photo with a giant "SHAMA" set behind the van.
+   Three layers share one box sized like background-size: cover, so they always line up:
+     .hero-photo  the photo
+     .hero-word   the giant word, solid, with the bird as its first A
+     .hero-front  the van and the road below its roof (transparent above), drawn over the word
+     .hero-sub    "TRAVEL" and "& TOURS" just under the word, also behind the van
+   Both images come from scripts/hero-layers.mjs.
+   Hero.tsx moves them at different speeds while the hero scrolls away (--p, 0 → 1), and the
+   photo dissolves into the near-black of the next section, as in the reference video. */
+@layer components {
+  .hero {
+    --ratio: 1.7915; /* the photo: 2200 × 1228 */
+    --fx: .5; --fy: .5; /* which part of the photo stays in view when it is cropped */
+    position: relative; isolation: isolate; overflow: hidden;
+    height: max(100svh, 620px);
+    container-type: size;
+    background: var(--color-ink); color: #fff;
+  }
+  @media (max-width: 740px) { .hero { --fx: .515; height: max(100svh, 640px); } }
+
+  .hero-box {
+    --w: max(100cqw, 100cqh * var(--ratio));
+    position: absolute; z-index: -1;
+    width: var(--w); height: calc(var(--w) / var(--ratio));
+    left: calc((100cqw - var(--w)) * var(--fx));
+    top: calc((100cqh - var(--w) / var(--ratio)) * var(--fy));
+  }
+  /* Phones: a tall screen would crop the wide photo down to the van alone. Show more of the
+     scene instead: the photo fills the top 72% and fades out underneath the text. */
+  @media (max-width: 740px) {
+    .hero-box { --w: max(100cqw, 72cqh * var(--ratio)); top: 0; mask-image: linear-gradient(#000 72%, transparent); }
+  }
+  .hero-box > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  .hero-photo, .hero-front { will-change: transform; }
+  .hero-front { pointer-events: none; }
+
+  /* The word's foot sits below the van's roof line (46% down the photo), so the roof cuts
+     into the letters; it is centred on the screen rather than on the (wider) photo. */
+  .hero-word {
+    position: absolute; bottom: 48.5%;
+    left: calc((var(--w) - 100cqw) * var(--fx) + 50cqw);
+    translate: -50% 0;
+    margin: 0; white-space: nowrap; user-select: none;
+    font-family: "SHAMA Display", Inter, sans-serif; font-style: italic;
+    font-size: clamp(7rem, 25cqw, 32rem); font-weight: 850; line-height: .76; letter-spacing: -.01em;
+    color: #fff; will-change: transform, opacity;
+  }
+  /* The bird stands in for the first A, a little taller than the letters (as in the SHAMA logo); white like the word. */
+  .hero-word > .hero-bird { display: inline-block; width: auto; max-width: none; height: .88em; margin: 0 -.08em 0 -.12em; vertical-align: -.1em; filter: invert(1); }
+  @media (max-width: 740px) { .hero-word { bottom: 51.5%; font-size: 30cqw; } }
+
+  /* Just under the word and, like it, behind the van: "TRAVEL" at the word's left edge, "& TOURS"
+     at its right. The box takes the word's font size, so 2.6em is the width of "SHAMA"; the letters
+     are .17 of that size. */
+  .hero-sub {
+    position: absolute; top: 48.8%;
+    left: calc((var(--w) - 100cqw) * var(--fx) + 50cqw);
+    translate: -50% 0; width: 2.6em;
+    display: flex; justify-content: space-between;
+    margin: 0; white-space: nowrap; user-select: none; pointer-events: none;
+    font: italic 850 clamp(7rem, 25cqw, 32rem) / 1 "SHAMA Display", Inter, sans-serif;
+    color: #fff; will-change: transform, opacity;
+  }
+  /* Outlined, against the solid word above. */
+  .hero-sub > span { font-size: .17em; letter-spacing: .06em; color: transparent; -webkit-text-stroke: max(1.5px, .14cqw) #fff; }
+  @media (max-width: 740px) { .hero-sub { top: 46%; font-size: 30cqw; } }
+  /* Portrait screens: the van fills the middle of the photo and would hide the line completely, so draw it over the van. */
+  @media (orientation: portrait) { .hero-sub { z-index: 1; } }
+  /* Landscape: the van spans about 34.5%–67.7% of the photo's width; its sides just overlap the end of
+     "TRAVEL" and the start of "& TOURS", leaving both readable. */
+  @media (orientation: landscape) {
+    .hero-sub { left: 50%; width: 100%; }
+    .hero-sub > span { position: absolute; top: 0; }
+    .hero-sub > span:first-child { right: 64.6%; }
+    .hero-sub > span:last-child { left: 67.7%; }
+  }
+
+  /* Bottom of the photo melts into the section below (var(--color-ink)). --p deepens it while scrolling. */
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(to bottom, transparent 46%, rgb(17 17 17 / .3) 62%, rgb(17 17 17 / .8) 84%, var(--color-ink) 100%),
+      rgb(17 17 17 / calc(var(--p, 0) * .9));
+  }
+  /* The header sits over the photo: keep its links readable. */
+  .hero::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 180px; z-index: -1; pointer-events: none;
+    background: linear-gradient(rgb(17 17 17 / .6), transparent);
+  }
+
+  .hero-bar { position: absolute; inset: auto 0 0; padding-bottom: clamp(28px, 6cqh, 64px); will-change: transform, opacity; }
+
+  /* Arrival: the photo settles, the word rises from behind the van, then the bar fades up. */
+  @keyframes hero-settle { from { opacity: 0; scale: 1.08; } }
+  /* Fades via filter, not opacity: Hero.tsx drives opacity on scroll, and an opacity animation would override it, then snap. */
+  @keyframes hero-rise { from { filter: opacity(0); translate: -50% 22%; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-ready .hero-box { animation: hero-settle 1600ms var(--ease) backwards; }
+    .motion-ready .hero-word { animation: hero-rise 1300ms var(--ease) 250ms backwards; }
+    .motion-ready .hero-sub { animation: hero-rise 1300ms var(--ease) 450ms backwards; }
+    .motion-ready .hero-bar > .wrap > * { animation: fade-up 800ms var(--ease) backwards; }
+    .motion-ready .hero-bar > .wrap > :nth-child(1) { animation-delay: 700ms; }
+    .motion-ready .hero-bar > .wrap > :nth-child(2) { animation-delay: 820ms; }
+    .motion-ready .hero-bar > .wrap > :nth-child(3) { animation-delay: 940ms; }
+  }
+}

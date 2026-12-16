@@ -77,11 +77,10 @@ export default function Experience() {
   }, []);
 
   return (
-    <section className="bg-pale" id="shama-experience">
+    <section id="shama-experience" /* no background: the road band behind (Home.tsx) shows through */>
       <div className="wrap section grid grid-cols-[.85fr_1.35fr] gap-[6%] pb-[clamp(16px,1.7vw,24px)] max-[950px]:grid-cols-[1fr_1.5fr] max-[950px]:gap-[4%] max-tab:grid-cols-1 max-tab:gap-6">
         <div ref={intro}>
-          <span className="label">The SHAMA Experience</span>
-          <h2>One local team for your Cebu trip.</h2>
+          <h2 className="display">One local team for <span className="hollow">your Cebu trip.</span></h2>
           <p className="my-5 text-body">
             Whether you need an airport pickup or a full day exploring Cebu, we’ll help you choose a vehicle that fits your group, your bags, and your plans.
           </p>

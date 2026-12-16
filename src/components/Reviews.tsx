@@ -4,17 +4,8 @@ import { REVIEWS, REVIEW_SCORE } from '../data/content';
 import { motionReady, useReveal } from '../lib/motion';
 import { ArrowUpRight, GoogleLogo, PenIcon } from './icons';
 import RoadBackground, { useRoadPanel } from './RoadBackground';
+import { ROAD } from '../data/road';
 
-const ROAD = {
-  glowX: '20%',
-  dash: 'M1500 86C1300 106 1225 200 1275 280S1135 396 902 376 575 436 534 534 305 656 -40 626',
-  lines: [
-    { d: 'M1500 70C1300 90 1210 190 1260 270S1120 380 900 360 560 420 520 520 300 640 -40 610', width: 1.4, delay: 0 },
-    { d: 'M1500 102C1300 122 1240 210 1290 290S1150 412 905 392 590 452 548 548 310 672 -40 642', width: 1.4, delay: 0.18 },
-    { d: 'M-40 150C160 120 260 230 420 210S700 90 860 140', width: 1, delay: 0.36 },
-    { d: 'M980 760C1060 650 1220 680 1300 600S1420 520 1500 540', width: 1, delay: 0.54 },
-  ],
-};
 const STAR = 'M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95z';
 
 /** "Good trips. Great memories.": three Google reviews as postcards, quoted with the guests' permission. */
@@ -82,10 +73,9 @@ export default function Reviews() {
     <section ref={section} id="reviews" className="road-panel on-dark border-t border-[#080808]" aria-labelledby="reviews-title">
       <RoadBackground id="rr-m0" {...ROAD} />
       <div ref={intro} className="wrap py-[clamp(32px,4.2vw,56px)]">
-        <span className="label mb-2.5 text-[#b4b4b8]">Words from our guests</span>
-        <h2 id="reviews-title">Good trips. Great memories.</h2>
+        <h2 id="reviews-title" className="display">Good trips. <span className="hollow">Great memories.</span></h2>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5 text-[#d0d0d3]">
-          <b className="text-[1.35rem] font-semibold tracking-[-.02em] text-[#fafafa]">{REVIEW_SCORE.score}</b>
+          <b className="text-[1.35rem] font-semibold tracking-[-.02em] text-paper">{REVIEW_SCORE.score}</b>
           <span className="tracking-[2px] text-gold" aria-hidden="true">★★★★★</span>
           <span className="text-[#c6c6c9]">from {REVIEW_SCORE.count} reviews on Google</span>
         </p>
@@ -137,7 +127,7 @@ export default function Reviews() {
         </div>
         <div className="mt-0.5 flex flex-wrap items-center gap-x-[26px] gap-y-3">
           <a
-            className="group inline-flex min-h-10 items-center gap-[9px] rounded-full bg-[#fafafa] pr-4 pl-3.5 text-[.875rem] font-medium text-[#111] no-underline transition-[background-color,translate,box-shadow] duration-220 ease-shama hover:-translate-y-px hover:bg-white hover:shadow-[0_6px_18px_rgba(255,255,255,.12)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#fafafa] max-tab:min-h-11 max-tab:text-base"
+            className="group inline-flex min-h-10 items-center gap-[9px] rounded-full bg-paper pr-4 pl-3.5 text-[.875rem] font-medium text-ink no-underline transition-[background-color,translate,box-shadow] duration-220 ease-shama hover:-translate-y-px hover:bg-white hover:shadow-[0_6px_18px_rgba(255,255,255,.12)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-paper max-tab:min-h-11 max-tab:text-base"
             href={GOOGLE_REVIEWS} target="_blank" rel="noopener"
           >
             <GoogleLogo />
@@ -145,7 +135,7 @@ export default function Reviews() {
             <ArrowUpRight className="transition-[translate] duration-220 ease-shama group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
           <a
-            className="group inline-flex min-h-10 items-center gap-2 text-[.875rem] font-medium text-[#ededed] no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#fafafa] max-tab:min-h-11 max-tab:text-base"
+            className="group inline-flex min-h-10 items-center gap-2 text-[.875rem] font-medium text-[#ededed] no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-paper max-tab:min-h-11 max-tab:text-base"
             href={GOOGLE_WRITE_REVIEW} target="_blank" rel="noopener"
           >
             <PenIcon />

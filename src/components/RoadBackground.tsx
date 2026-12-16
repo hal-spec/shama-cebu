@@ -3,6 +3,7 @@ import { useEffect, type RefObject } from 'react';
 type Line = { d: string; width: number; delay: number };
 type Props = { id: string; glowX: string; lines: Line[]; dash: string };
 
+
 /** Faint road lines behind a dark section. They draw themselves once, when the section comes into view. */
 export default function RoadBackground({ id, glowX, lines, dash }: Props) {
   return (

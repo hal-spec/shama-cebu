@@ -7,7 +7,7 @@ export default function InfoPage({ className, children }: { className: string; c
   useReveal(main);
   return (
     <>
-      <a className="absolute -top-16 left-3 z-30 rounded-lg bg-white px-3.5 py-2.5 font-semibold text-[#111] no-underline focus:top-3" href="#content">
+      <a className="absolute -top-16 left-3 z-30 rounded-lg bg-white px-3.5 py-2.5 font-semibold text-ink no-underline focus:top-3" href="#content">
         Skip to content
       </a>
       <main ref={main} className={className} id="content">

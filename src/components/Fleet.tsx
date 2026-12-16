@@ -1,13 +1,16 @@
 import { useRef, useState } from 'react';
 import { FLEET, modeLabel, type Vehicle } from '../data/fleet';
 import { useReveal } from '../lib/motion';
-import { ArrowRight } from './icons';
+import { ArrowRight, LuggageIcon, SeatsIcon } from './icons';
 import VehicleDialog from './VehicleDialog';
 
 /**
- * Six vehicles in an open two-column gallery. Each vehicle's full details are also in the page
+ * Six vehicles as photo tiles (four across on desktop, the last two centred beneath) with seats, luggage and the
+ * starting rate on each tile. Each vehicle's full details are also in the page
  * as a visually hidden list (for screen readers and search engines), and open in the
  * "Vehicle details" panel when the vehicle is clicked.
+ * With motion, once: each card rises in while its photo settles from a slight zoom (effects.css). --c is the
+ * card's column, so a row sweeps left to right whichever way the grid wraps.
  */
 export default function Fleet() {
   const [selected, setSelected] = useState<Vehicle | null>(null);
@@ -15,45 +18,62 @@ export default function Fleet() {
   const openers = useRef(new Map<string, HTMLButtonElement>());
   const head = useRef<HTMLDivElement>(null);
   const gallery = useRef<HTMLDivElement>(null);
-  useReveal(head, ':scope > .label, :scope > .heading');
+  useReveal(head, ':scope > .heading');
   useReveal(gallery, ':scope > .fleet-item');
 
   const show = (v: Vehicle) => { setSelected(v); setOpen(true); };
 
   return (
-    <section id="fleet" className="bg-pale">
+    <section id="fleet">
       <div ref={head} className="wrap section pt-[clamp(24px,2.3vw,32px)]">
-        <span className="label">Our fleet</span>
-        <div className="heading flex flex-col items-start gap-3">
-          <h2>Choose the right ride.</h2>
+        <div className="heading flex flex-col items-start gap-3 xl:mx-[calc(50%-min(47vw,800px))]" /* desktop: lines up with the cards, which run wider */>
+          <h2 className="display">Choose the <span className="hollow">right ride.</span></h2>
           <p className="max-w-[62ch] text-body">Explore our car and van rentals in Cebu, with flexible rental options to suit your travel needs.</p>
         </div>
-        <div ref={gallery} className="mt-9 grid grid-cols-2 gap-x-[clamp(28px,4vw,60px)] gap-y-[30px] max-md:mt-7 max-md:grid-cols-1 max-md:gap-[34px]">
-          {FLEET.filter(v => !v.hidden).map(v => (
+        <div ref={gallery} className="mt-10 flex flex-wrap justify-center gap-x-3 gap-y-8 max-[560px]:gap-y-6 xl:mx-[calc(50%-min(47vw,800px))]" /* flex-wrap + centring puts the last row's two cards in the middle; on desktop the row runs wider than the text column */>
+          {FLEET.filter(v => !v.hidden).map((v, i) => (
             <article
               key={v.name}
-              className="fleet-item group relative grid cursor-pointer grid-cols-[minmax(0,11fr)_minmax(0,9fr)] items-center gap-[clamp(14px,2vw,28px)] rounded-[4px] has-[.vehicle-opener:focus-visible]:outline-2 has-[.vehicle-opener:focus-visible]:outline-offset-8 has-[.vehicle-opener:focus-visible]:outline-[#111] max-lg:grid-cols-1 max-lg:items-start max-lg:gap-2.5"
+              style={{ '--c4': i % 4, '--c2': i % 2 } as React.CSSProperties}
+              className="fleet-item group relative w-[calc((100%-2.25rem)/4)] cursor-pointer rounded-[12px] max-xl:w-[calc((100%-0.75rem)/2)] has-[.vehicle-opener:focus-visible]:outline-2 has-[.vehicle-opener:focus-visible]:outline-offset-6 has-[.vehicle-opener:focus-visible]:outline-ink"
               onClick={e => { if (!(e.target as Element).closest('a')) show(v); }}
             >
-              <div className="aspect-16/10 overflow-hidden rounded-[10px] max-md:aspect-video">
+              <div className="relative aspect-4/3 overflow-hidden rounded-[12px] bg-[#e4e4e6]" /* landscape frame: the whole vehicle fits */>
                 <img
-                  className="block size-full object-cover object-[center_62%] transition-[scale] duration-600 ease-shama motion-reduce:transition-none group-hover:scale-[1.035] motion-reduce:group-hover:scale-100"
+                  className="block size-full object-cover transition-[scale] duration-700 ease-shama motion-reduce:transition-none group-hover:scale-[1.045] motion-reduce:group-hover:scale-100"
+                  style={{ objectPosition: `center ${v.cardY ?? '50%'}` }}
                   src={v.photos[0].src} alt={v.photos[0].alt} loading="lazy" decoding="async" width={v.photos[0].width} height={v.photos[0].height}
                 />
+                <span
+                  className="absolute right-3 bottom-3 grid size-10 place-items-center max-[560px]:right-2 max-[560px]:bottom-2 max-[560px]:size-8 rounded-full bg-white text-ink shadow-[0_4px_14px_#0002] transition-[translate,opacity] duration-(--hover-time) ease-shama motion-reduce:transition-none [@media(hover:hover)]:translate-y-1.5 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100"
+                  aria-hidden="true"
+                >
+                  <ArrowRight />
+                </span>
               </div>
-              <div className="grid justify-items-start gap-[5px]">
-                <p className="text-[.6875rem] leading-[1.3] font-semibold tracking-[.1em] text-[#6a6a6a] uppercase max-md:text-[.8125rem] max-md:tracking-[.08em]">{modeLabel(v)}</p>
-                <h3 className="m-0 text-[clamp(1.125rem,1.55vw,1.375rem)] leading-[1.2] font-semibold tracking-[-.025em] max-md:text-xl">
+              <div className="px-1 pt-3">
+                <p className="text-[.875rem] text-muted max-[560px]:text-[.8125rem]">{modeLabel(v)}</p>
+                <h3 className="mt-0.5 text-[clamp(1.125rem,1.35vw,1.3rem)] leading-[1.2] max-[560px]:text-base">
                   <button
                     type="button"
                     ref={el => { if (el) openers.current.set(v.name, el); }}
-                    className="vehicle-opener cursor-pointer text-left [font:inherit] [letter-spacing:inherit] focus-visible:outline-none max-tab:-my-2.5 max-tab:py-2.5"
+                    className="vehicle-opener cursor-pointer text-left [font:inherit] [letter-spacing:inherit] focus-visible:outline-none"
                     aria-haspopup="dialog" aria-controls="vehicle-details"
                   >
                     {v.name}
                   </button>
                 </h3>
-                <ArrowRight className="mt-1.5 text-ink transition-[translate] duration-320 ease-shama group-hover:translate-x-[5px] motion-reduce:transition-none" />
+                <ul className="mt-2.5 grid gap-1.5 text-[.9375rem] text-[#444] max-md:text-base max-[560px]:text-[.8125rem] max-[560px]:leading-snug" aria-hidden="true">
+                  <li className="flex items-center gap-2 max-[560px]:items-start max-[560px]:gap-1.5 [&_svg]:size-[18px] max-[560px]:[&_svg]:size-4 max-[560px]:[&_svg]:mt-px [&_svg]:flex-none">
+                    <SeatsIcon />{v.seats.split(' · ')[0]}
+                  </li>
+                  <li className="flex items-center gap-2 max-[560px]:items-start max-[560px]:gap-1.5 [&_svg]:size-[18px] max-[560px]:[&_svg]:size-4 max-[560px]:[&_svg]:mt-px [&_svg]:flex-none">
+                    <LuggageIcon />{v.load === 'Up to 7 standard suitcases with the rear seats up'
+                      ? <span>7 suitcases<span className="max-[560px]:hidden"> (rear seats up)</span></span>
+                      : v.load}
+                  </li>
+                </ul>
+                {v.driverRate && <p className="mt-2.5 font-semibold text-ink max-[560px]:text-[.875rem]" aria-hidden="true">Rate starts at ₱{v.driverRate}</p>}
               </div>
               <dl className="sr">
                 <dt>Type</dt><dd>{v.fullType}</dd>

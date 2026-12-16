@@ -20,6 +20,8 @@ export type Vehicle = {
   /** Self-drive rate per 24 hours, or '' when not offered self-drive */
   rate: string;
   photos: Photo[];
+  /** Fleet card: vertical position of a tall first photo in the 4:3 frame, so the whole vehicle shows (default 50%) */
+  cardY?: string;
   hidden?: boolean;
 };
 
@@ -30,6 +32,7 @@ export const FLEET: Vehicle[] = [
     name: 'Vios ATIV Hybrid', kind: 'Sedan', type: 'Hybrid sedan', fullType: 'Toyota hybrid sedan',
     about: 'A compact automatic for city errands and small groups.',
     seats: 'Up to 4 passengers', load: '2 large bags + 2 carry-ons', driverRate: '1,000', rate: '2,000',
+    cardY: '68%',
     photos: [
       p('vios-1', 'Toyota Vios ATIV Hybrid — Front three-quarter view', 840, 1120),
       p('vios-2', 'Toyota Vios ATIV Hybrid — Front exterior', 840, 1120),
@@ -90,6 +93,7 @@ export const FLEET: Vehicle[] = [
     name: 'Super Grandia Elite', kind: 'Van', type: 'Luxury van', fullType: 'Toyota luxury van',
     about: 'Our executive option for VIP arrivals and special occasions.',
     seats: 'Up to 9 passengers · 4 captain’s seats', load: '6–8 bags', driverRate: '3,500', rate: '',
+    cardY: '86%',
     photos: [
       p('super-grandia-elite-1', 'Toyota Super Grandia Elite — Front three-quarter view', 840, 1120),
       p('super-grandia-elite-2', 'Toyota Super Grandia Elite — Front exterior', 840, 1120),
@@ -113,6 +117,4 @@ export const FLEET: Vehicle[] = [
 ];
 
 /** Every vehicle name, for the quote form (the hidden Tamaraw included, as before). */
-export const VEHICLE_NAMES = FLEET.map(v => v.name);
-
 export const modeLabel = (v: Vehicle) => (v.rate ? 'Self-drive · With driver' : 'With driver');
