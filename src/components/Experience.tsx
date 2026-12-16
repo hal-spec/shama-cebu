@@ -8,8 +8,8 @@ const SLOTS = { cards: [[0, 0.2], [0.34, 0.54], [0.68, 0.88]], arrows: [[0.14, 0
 const part = (p: number, [from, to]: readonly [number, number]) => clamp01((p - from) / (to - from));
 
 /**
- * "One local team for your Cebu trip": three steps on stacked, slightly turned cards, joined by
- * hand-drawn brush arrows. With motion, the steps are scroll-linked: card 1 lands, its arrow
+ * "One local team for your Cebu trip": three steps on overlapping, staggered, slightly turned cards,
+ * joined by hand-drawn brush arrows. With motion, the steps are scroll-linked: card 1 lands, its arrow
  * draws to card 2, card 2 lands, and so on, then "Get my trip quote" gets one soft cue.
  * Progress only moves forward, so scrolling back up to read never hides anything.
  */
@@ -78,8 +78,9 @@ export default function Experience() {
 
   return (
     <section id="shama-experience" /* no background: the road band behind (Home.tsx) shows through */>
-      <div className="wrap section grid grid-cols-[.85fr_1.35fr] gap-[6%] pb-[clamp(16px,1.7vw,24px)] max-[950px]:grid-cols-[1fr_1.5fr] max-[950px]:gap-[4%] max-tab:grid-cols-1 max-tab:gap-6">
-        <div ref={intro}>
+      {/* Side by side only where three cards fit beside the heading; narrower, the heading sits above them */}
+      <div className="wrap section grid gap-y-[clamp(28px,3.5vw,44px)] pb-[clamp(16px,1.7vw,24px)] min-[1280px]:grid-cols-[minmax(0,340px)_minmax(0,1fr)] min-[1280px]:gap-x-[clamp(40px,4vw,60px)]">
+        <div ref={intro} className="max-w-[600px]">
           <h2 className="display">One local team for <span className="hollow">your Cebu trip.</span></h2>
           <p className="my-5 text-body">
             Whether you need an airport pickup or a full day exploring Cebu, we’ll help you choose a vehicle that fits your group, your bags, and your plans.
@@ -104,7 +105,7 @@ export default function Experience() {
                 <h3>{step.title}</h3>
                 <p className="mt-2.5 text-body">{step.text}</p>
               </article>
-              {i < 2 && <Brush n={i} mirrored={i === 1} animated={scrub} />}
+              {i < 2 && <Brush n={i} animated={scrub} />}
             </Fragment>
           ))}
         </div>
@@ -117,37 +118,24 @@ export default function Experience() {
  * A hand-drawn brush arrow between two steps. It is masked by a thick stroke along its centre
  * line, so animating that stroke's dash offset "paints" the arrow in.
  */
-function Brush({ n, mirrored, animated }: { n: number; mirrored: boolean; animated: boolean }) {
+function Brush({ n, animated }: { n: number; animated: boolean }) {
   const id = `brush-draw-${n}`;
   // Without the scroll animation the brush is shown as designed, unmasked.
   const mask = animated ? `url(#${id})` : undefined;
   return (
-    <span className={`step-connector ${mirrored ? 'mirrored' : ''}`} aria-hidden="true">
-      {mirrored ? (
-        <svg viewBox="7 0 62 56" preserveAspectRatio="none" fill="#333" focusable="false">
-          <mask id={id} maskUnits="userSpaceOnUse"><path className="brush-guide" pathLength={1} d="M8 3c17 4 46 1 55 13 8 11-2 24-15 32l-5 4" /></mask>
-          <g mask={mask}>
-            <path d="M8 3C21 6 54 2 63 16c7 11-3 23-15 31l9-1-15 7c0-7 2-14 5-21l1 11c9-9 17-19 10-27C50 7 25 9 8 3Z" />
-            <g fill="none" stroke="#555" strokeLinecap="round">
-              <path d="M16 2c15 4 38 0 48 13" strokeWidth=".85" />
-              <path d="M66 19c3 8-2 16-8 21M40 52l4-19" strokeWidth=".9" />
-              <path d="M46 51l14-7" strokeWidth="1.2" />
-            </g>
-            <path d="M37 6c10 0 19 3 24 9M61 29c-1 4-4 8-7 11" fill="none" stroke="#fff" strokeOpacity=".8" strokeWidth=".85" />
+    <span className="step-connector" aria-hidden="true">
+      <svg viewBox="7 0 62 56" preserveAspectRatio="none" fill="#333" focusable="false">
+        <mask id={id} maskUnits="userSpaceOnUse"><path className="brush-guide" pathLength={1} d="M8 3c17 4 46 1 55 13 8 11-2 24-15 32l-5 4" /></mask>
+        <g mask={mask}>
+          <path d="M8 3C21 6 54 2 63 16c7 11-3 23-15 31l9-1-15 7c0-7 2-14 5-21l1 11c9-9 17-19 10-27C50 7 25 9 8 3Z" />
+          <g fill="none" stroke="#555" strokeLinecap="round">
+            <path d="M16 2c15 4 38 0 48 13" strokeWidth=".85" />
+            <path d="M66 19c3 8-2 16-8 21M40 52l4-19" strokeWidth=".9" />
+            <path d="M46 51l14-7" strokeWidth="1.2" />
           </g>
-        </svg>
-      ) : (
-        <svg viewBox="0 0 80 80" fill="#333" focusable="false">
-          <mask id={id} maskUnits="userSpaceOnUse"><path className="brush-guide" pathLength={1} d="M44 4C26 10 6 15 5 31c-1 17 30 30 61 38l10 5" /></mask>
-          <g mask={mask}>
-            <path d="M44 3C26 8 5 14 3 31c-3 18 22 31 61 39l-10 4 24 1-15-20 3 11C39 58 8 47 9 32 10 20 27 13 44 3Z" />
-            <g fill="none" stroke="#555" strokeLinecap="round">
-              <path d="M36 5C22 9 8 14 4 24M2 35c1 13 13 20 26 26m30 15 19 1" strokeWidth=".9" />
-              <path d="M9 39c4 8 13 14 22 18" stroke="#fff" strokeWidth=".8" />
-            </g>
-          </g>
-        </svg>
-      )}
+          <path d="M37 6c10 0 19 3 24 9M61 29c-1 4-4 8-7 11" fill="none" stroke="#fff" strokeOpacity=".8" strokeWidth=".85" />
+        </g>
+      </svg>
     </span>
   );
 }

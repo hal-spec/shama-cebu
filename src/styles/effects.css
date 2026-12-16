@@ -18,24 +18,32 @@
   .motion-ready .service-link.is-in > * { animation: fade-up 650ms cubic-bezier(.22,1,.36,1) backwards; animation-delay: calc(var(--i, 0) * 120ms); }
   .motion-ready .service-link.is-in > span { animation-delay: calc(var(--i, 0) * 120ms + 120ms); }
 
-  /* ---------- Booking steps: three stacked, slightly turned cards joined by brush arrows ---------- */
+  /* ---------- Booking steps: three overlapping, staggered cards joined by brush arrows ---------- */
+  /* A zigzag row of equal cards (stretched to the tallest): step 2 is shifted --drop lower than
+     steps 1 and 3 (with top, so the height stays equal), and each card slides --ov under the
+     next, so its right padding grows by --ov to keep the text uncovered. Both arrows sit in the
+     space above step 2: the first curls down onto it, the second (turned) climbs from it into step 3.
+     Phones: a column with the arrows in the gaps. */
   .steps {
-    --offset: clamp(22px, 3.7vw, 52px);
-    --overlap: clamp(30px, 3.2vw, 46px);
-    --brush: clamp(62px, 6vw, 84px);
-    display: flex; flex-direction: column; align-items: flex-start; isolation: isolate; align-self: start;
-    padding: 10px calc(var(--brush) - 8px) 10px calc(var(--brush) - var(--offset));
+    --ov: clamp(18px, 2.4vw, 34px);
+    --drop: clamp(64px, 6.4vw, 92px);
+    --pad: clamp(20px, 1.9vw, 26px);
+    display: flex; isolation: isolate; align-self: start; padding: 6px 4px calc(var(--drop) + 10px);
   }
   .steps article {
-    position: relative; width: calc(100% - 2 * var(--offset));
-    padding: clamp(20px, 2.5vw, 32px); padding-bottom: calc(22px + var(--overlap));
+    position: relative; flex: none; width: calc((100% + 2 * var(--ov)) / 3); /* equal cards, overlaps included */
+    padding: var(--pad); padding-right: calc(var(--pad) + var(--ov));
     background: white; border: 1px solid #dcdcdc; border-radius: 22px; rotate: -1.6deg; box-shadow: 0 9px 22px -13px #0005;
   }
-  .steps article:nth-of-type(2) { margin-left: var(--offset); margin-top: calc(-1 * var(--overlap)); rotate: 1.2deg; z-index: 1; }
-  .steps article:last-of-type { margin-left: calc(2 * var(--offset)); margin-top: calc(-1 * var(--overlap)); padding-bottom: 26px; rotate: -1deg; z-index: 2; }
-  .step-connector { width: 100%; height: 0; position: relative; z-index: 3; pointer-events: none; }
-  .step-connector svg { display: block; position: absolute; width: var(--brush); height: auto; left: calc(var(--offset) - var(--brush) + 7px); bottom: -28px; }
-  .step-connector.mirrored svg { left: calc(100% - var(--offset) - 6px); width: calc(var(--offset) * 1.77); height: calc(var(--overlap) + 50px); }
+  .steps article:nth-of-type(2) { top: var(--drop); margin-left: calc(-1 * var(--ov)); rotate: 1.2deg; z-index: 1; }
+  .steps article:last-of-type { margin-left: calc(-1 * var(--ov)); padding-right: var(--pad); rotate: -1deg; z-index: 2; }
+  .step-connector { flex: none; width: 0; position: relative; z-index: 3; pointer-events: none; }
+  .step-connector svg { display: block; position: absolute; left: -14px; top: 12px; width: clamp(52px, 5vw, 74px); height: calc(var(--drop) - 2px); }
+  .step-connector:nth-of-type(2) svg { /* turned a quarter: rises from step 2's top edge, tip on step 3's left edge */
+    --aw: clamp(56px, 5.4vw, 80px);
+    width: calc(var(--drop) - 8px); height: var(--aw); rotate: -90deg;
+    left: calc(10px - var(--ov) - var(--aw) / 2 - var(--drop) / 2); top: calc(10px + var(--drop) / 2 - var(--aw) / 2);
+  }
   .brush-guide { fill: none; stroke: #fff; stroke-width: 18; stroke-linecap: butt; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
   @media screen { .motion-ready .steps-scrub article { opacity: 0; } } /* a printout always shows the steps. The arrows need no hiding: their mask paints them in from nothing */
   .motion-ready .steps-scrub article { will-change: opacity, translate; }
@@ -44,10 +52,15 @@
     .steps article { transition: translate var(--hover-time) var(--ease), box-shadow var(--hover-time) var(--ease); }
     @media (hover: hover) { .steps article.is-landed:hover, .steps:not(.steps-scrub) article:hover { translate: 0 -3px; box-shadow: 0 6px 16px #0001; } }
   }
-  @media (max-width: 500px) {
-    .steps { --offset: 12px; --overlap: 25px; --brush: 38px; }
+  @media (max-width: 740px) {
+    .steps { flex-direction: column; align-items: stretch; padding: 0; }
+    .steps article, .steps article:nth-of-type(2), .steps article:last-of-type { width: auto; top: 0; margin: 0; padding-right: var(--pad); }
     .steps article { rotate: -1deg; }
     .steps article:nth-of-type(2) { rotate: .8deg; }
+    .steps article:last-of-type { rotate: -.6deg; }
+    .step-connector { width: auto; height: 44px; }
+    .step-connector svg, .step-connector:nth-of-type(2) svg { left: 22%; top: -10px; width: 50px; height: 64px; }
+    .step-connector:nth-of-type(2) svg { left: auto; right: 22%; scale: -1 1; rotate: none; }
   }
 
   /* ---------- Cebu destination gallery ---------- */
