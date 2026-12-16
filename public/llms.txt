@@ -45,3 +45,5 @@ Mactan-Cebu International Airport transfers; Cebu City pier and port transfers; 
 - [Cebu tours and day trips with a driver](https://shama-cebu.vercel.app/cebu-tour-transport/)
 - [Booking Terms & Conditions: reservation fee, payment, cancellation, with-driver and self-drive rules and charges](https://shama-cebu.vercel.app/booking-terms/)
 - [Privacy Policy: personal information, GPS vehicle tracking and data privacy rights](https://shama-cebu.vercel.app/privacy-policy/)
+- [About SHAMA Travel and Tours](https://shama-cebu.vercel.app/about/)
+- [Contact: phone, Viber, Messenger, email, office address and hours](https://shama-cebu.vercel.app/contact/)

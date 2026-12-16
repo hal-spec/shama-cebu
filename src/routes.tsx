@@ -1,8 +1,10 @@
 import type { ComponentType } from 'react';
 import headData from './seo/head-data.json';
+import AboutShama from './pages/content/AboutShama';
 import AirportPierTransfers from './pages/content/AirportPierTransfers';
 import BookingTerms from './pages/content/BookingTerms';
 import CebuTourTransport from './pages/content/CebuTourTransport';
+import ContactShama from './pages/content/ContactShama';
 import PrivacyPolicy from './pages/content/PrivacyPolicy';
 import SelfDriveCarRental from './pages/content/SelfDriveCarRental';
 import VanRentalWithDriver from './pages/content/VanRentalWithDriver';
@@ -23,6 +25,8 @@ export const ROUTES: Record<string, Route> = {
   '/cebu-tour-transport/': { head: heads['/cebu-tour-transport/'], Page: CebuTourTransport, info: true },
   '/booking-terms/': { head: heads['/booking-terms/'], Page: BookingTerms, info: true },
   '/privacy-policy/': { head: heads['/privacy-policy/'], Page: PrivacyPolicy, info: true },
+  '/about/': { head: heads['/about/'], Page: AboutShama, info: true },
+  '/contact/': { head: heads['/contact/'], Page: ContactShama, info: true },
 };
 
 export const NOT_FOUND: Route = {

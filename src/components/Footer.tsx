@@ -3,9 +3,9 @@ import { CookieSettingsButton } from './CookieConsent';
 import ContactReach from './ContactReach';
 
 const NAV = [
-  { title: 'Explore', links: [['#fleet', 'Our fleet'], ['#services', 'Rental services'], ['#packages', 'Trip packages'], ['#shama-experience', 'How to book'], ['#about', 'About SHAMA'], ['#faq', 'FAQ']] },
+  { title: 'Explore', links: [['#fleet', 'Our fleet'], ['#services', 'Rental services'], ['#packages', 'Trip packages'], ['#shama-experience', 'How to book'], ['/about/', 'About SHAMA'], ['#faq', 'FAQ'], ['/contact/', 'Contact us']] },
   { title: 'Services', links: [['/airport-pier-transfers/', 'Airport & pier transfers'], ['/van-rental-with-driver/', 'Van rental with driver'], ['/self-drive-car-rental/', 'Self-drive car rental'], ['/cebu-tour-transport/', 'Cebu tours & day trips']] },
-  { title: 'Booking & policies', links: [['/booking-terms/', 'Booking Terms & Conditions'], ['/privacy-policy/', 'Privacy Policy']] },
+  { title: 'Booking & policies', links: [['/booking-terms/', 'Booking Terms & Conditions'], ['/booking-terms/#cancellation', 'Cancellations & refunds'], ['/privacy-policy/', 'Privacy Policy']] },
 ];
 
 const dot = "before:mx-2.5 before:inline-block before:text-[#999] before:no-underline before:content-['·'] max-[480px]:before:content-none";
