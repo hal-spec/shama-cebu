@@ -24,8 +24,9 @@ try {
   await page.click('.cookie-bar button'); // "Accept" is the first button
   await page.waitForNetworkIdle();
   assert.ok(hits.some(u => u.includes('googletagmanager')), 'Google Analytics did not load after Accept');
+  assert.ok(hits.some(u => u.includes('gtm.js?id=GTM-')), 'Google Tag Manager did not load after Accept');
   assert.ok(hits.some(u => u.includes('plerdy')), 'Plerdy did not load after Accept');
-  console.log('Consent check passed: no tracking before Accept, both trackers load after it.');
+  console.log('Consent check passed: no tracking before Accept; GA4, Tag Manager and Plerdy load after it.');
 } finally {
   await browser.close();
   await server.close();

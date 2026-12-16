@@ -1,4 +1,4 @@
-/* SHAMA website analytics: Google Analytics 4, Plerdy heatmaps and contact-click tracking.
+/* SHAMA website analytics: Google Analytics 4, Google Tag Manager, Plerdy heatmaps and contact-click tracking.
 
    CONSENT: nothing loads until the visitor taps "Accept" on the cookie bar. "Decline" loads
    nothing and sets no cookies. The choice is kept in this browser (localStorage, not a cookie)
@@ -6,6 +6,7 @@
 
    TURN IT OFF: set GA4_ID to ''. While it is empty, nothing loads and no bar is shown. */
 export const GA4_ID = 'G-NCV4BFCBMH';
+const GTM_ID = 'GTM-WNHW54DB';
 const PLERDY = { hash: '52b03fef38aa918309529f5283321c4e', suid: 84653 };
 
 const KEY = 'shamaCookieConsent';
@@ -103,6 +104,13 @@ function start() {
   tag.async = true;
   tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
   document.head.appendChild(tag);
+
+  // Google Tag Manager, same consent as GA4. The 'gtm.js' event is what fires its page-view triggers.
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  const gtm = document.createElement('script');
+  gtm.async = true;
+  gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+  document.head.appendChild(gtm);
 
   startPlerdy();
 
