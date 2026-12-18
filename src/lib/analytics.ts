@@ -1,3 +1,5 @@
+import { initPostHog, posthogClient } from './posthog';
+
 /* SHAMA website analytics: Google Analytics 4, Google Tag Manager, Plerdy heatmaps and contact-click tracking.
 
    CONSENT: nothing loads until the visitor taps "Accept" on the cookie bar. "Decline" loads
@@ -39,9 +41,15 @@ function saveChoice(value: Choice) {
   try { localStorage.setItem(KEY, value + '|' + Date.now()); } catch { /* storage blocked */ }
 }
 
-/** Send a GA4 event, only if the visitor accepted analytics. */
+/** Send an event to GA4 and PostHog, only if the visitor accepted analytics. */
 export function track(event: string, params: Record<string, unknown> = {}) {
   window.gtag?.('event', event, params);
+  // PostHog is initialised only after consent (see start()); before that it is not loaded.
+  const posthog = posthogClient();
+  if (posthog) {
+    posthog.capture(event, params);
+    if (event === 'quote_request') posthog.logger.info('quote request submitted', { page_path: location.pathname });
+  }
 }
 
 // ---- Cookie bar state (a tiny store for useSyncExternalStore) ----
@@ -70,17 +78,20 @@ export function choose(choice: 'granted' | 'denied') {
   setBar(false);
   if (choice === 'granted') { start(); return; }
   window[`ga-disable-${GA4_ID}`] = true;
-  clearGaCookies();
-  // Plerdy can't be switched off once running: reload so this page runs without it.
+  clearTrackingData();
+  // Plerdy and PostHog can't be switched off once running: reload so this page runs without them.
   if (started) location.reload();
 }
 
-/** Remove Google Analytics cookies (_ga, _ga_XXXX) from this site and its parent domains. */
-function clearGaCookies() {
+/** Remove Google Analytics cookies (_ga, _ga_XXXX) and PostHog's cookie and storage (ph_…) from this site. */
+function clearTrackingData() {
+  for (const store of [localStorage, sessionStorage]) {
+    try { Object.keys(store).filter(k => k.startsWith('ph_')).forEach(k => store.removeItem(k)); } catch { /* storage blocked */ }
+  }
   const parts = location.hostname.split('.');
   document.cookie.split(';').forEach(c => {
     const name = c.split('=')[0].trim();
-    if (!/^_ga/.test(name)) return;
+    if (!/^(_ga|ph_)/.test(name)) return;
     for (let i = 0; i < parts.length; i++) {
       document.cookie = `${name}=; Max-Age=0; path=/; domain=${parts.slice(i).join('.')}`;
     }
@@ -113,6 +124,7 @@ function start() {
   document.head.appendChild(gtm);
 
   startPlerdy();
+  initPostHog();
 
   // Capture phase, so the event is sent before the phone, SMS or Viber app opens.
   document.addEventListener('click', event => {

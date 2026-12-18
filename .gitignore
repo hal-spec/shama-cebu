@@ -30,3 +30,4 @@ dist-server
 # Local tool folders
 .claude
 .vercel
+.env.local
